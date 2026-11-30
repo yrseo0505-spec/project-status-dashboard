@@ -1959,14 +1959,14 @@
     // ShipHero 단품 5종 기준 데이터 (매주 월요일 GitHub Actions 및 shiphero_inventory.json 자동 동기화)
     // - I_01: ShipHero 월요일 아침 재고 (On Hand: 499 / 379 / 210 / 223 / 293, Available: 328 / 332 / 185 / 192 / 207)
     // - I_02: 사용자가 업데이트한 2,000개를 기본값으로 고정 관리 (절대 자동 변경하지 않음)
-    const SHIPHERO_SEED_MONDAY = '2026-11-23';
+    const SHIPHERO_SEED_MONDAY = '2026-11-30';
     const SHIPHERO_BASE_SEEDS = {
       'CDO-999-WT01-US': {
         shipheroSku: 'CDO-999-WT-US',
         shipheroName: 'Objet Charger - US(110V)',
-        inv01OnHand: 499,
-        inv01Available: 328,
-        inv01Current: 328,
+        inv01OnHand: 259,
+        inv01Available: 54,
+        inv01Current: 54,
         inv02Current: 2000, // 사용자 입력 데이터(2,000) 기준 고정 관리
         sales: [74, 82, 85, 90, 95, 110, 115, 100, 95],
         production: ['', '', '', '', '', '', '', '', '']
@@ -1974,9 +1974,9 @@
       'CCO-999-WT01-WW': {
         shipheroSku: 'CCO-999-WT-WW',
         shipheroName: 'Flower Objet (Daisy White)',
-        inv01OnHand: 379,
-        inv01Available: 332,
-        inv01Current: 332,
+        inv01OnHand: 300,
+        inv01Available: 228,
+        inv01Current: 228,
         inv02Current: 2000,
         sales: [22, 26, 28, 30, 32, 35, 35, 30, 28],
         production: ['', '', '', '', '', '', '', '', '']
@@ -1984,9 +1984,9 @@
       'CCO-999-YL01-WW': {
         shipheroSku: 'CCO-999-YL-WW',
         shipheroName: 'Flower Objet (Sunflower Yellow)',
-        inv01OnHand: 210,
-        inv01Available: 185,
-        inv01Current: 185,
+        inv01OnHand: 184,
+        inv01Available: 156,
+        inv01Current: 156,
         inv02Current: 2000,
         sales: [19, 22, 24, 25, 28, 30, 30, 26, 25],
         production: ['', '', '', '', '', '', '', '', '']
@@ -1994,9 +1994,9 @@
       'CCO-999-OR01-WW': {
         shipheroSku: 'CCO-999-OR-WW',
         shipheroName: 'Flower Objet (Marigold Orange)',
-        inv01OnHand: 223,
-        inv01Available: 192,
-        inv01Current: 192,
+        inv01OnHand: 184,
+        inv01Available: 156,
+        inv01Current: 156,
         inv02Current: 2000,
         sales: [16, 19, 22, 24, 25, 28, 28, 24, 22],
         production: ['', '', '', '', '', '', '', '', '']
@@ -2004,9 +2004,9 @@
       'CCO-999-SV01-WW': {
         shipheroSku: 'CCO-999-SV-WW',
         shipheroName: 'Flower Objet (Chrome Silver)',
-        inv01OnHand: 293,
-        inv01Available: 207,
-        inv01Current: 207,
+        inv01OnHand: 179,
+        inv01Available: 95,
+        inv01Current: 95,
         inv02Current: 2000,
         sales: [32, 38, 40, 42, 45, 50, 50, 45, 40],
         production: ['', '', '', '', '', '', '', '', '']
