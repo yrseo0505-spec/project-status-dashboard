@@ -3,23 +3,56 @@
   "isoYear": 2026,
   "weekNum": 49,
   "weekCode": "49W",
-  "syncedAt": "2026-11-30T12:11:44+09:00",
+  "salesRule": "Method A: Past 2W actual ShipHero shipments + Current/Future 6W recent shipment average",
+  "syncedAt": "2026-11-30T17:55:06+09:00",
   "items": {
     "CDO-999-WT01-US": {
       "model": "CDO-999-WT01-US",
       "shipheroSku": "CDO-999-WT-US",
       "name": "Objet Charger (US/Canada)",
       "inv01OnHand": 259,
-      "inv01Available": 54,
-      "allocated": 205
+      "inv01Available": 36,
+      "allocated": 223,
+      "past2WeeksActual": [
+        127,
+        276
+      ],
+      "forecastAvg": 202,
+      "sales": [
+        127,
+        276,
+        202,
+        202,
+        202,
+        202,
+        202,
+        202,
+        202
+      ]
     },
     "CCO-999-WT01-WW": {
       "model": "CCO-999-WT01-WW",
       "shipheroSku": "CCO-999-WT-WW",
       "name": "Flower Objet (Daisy White)",
       "inv01OnHand": 300,
-      "inv01Available": 228,
-      "allocated": 72
+      "inv01Available": 224,
+      "allocated": 76,
+      "past2WeeksActual": [
+        47,
+        92
+      ],
+      "forecastAvg": 70,
+      "sales": [
+        47,
+        92,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70,
+        70
+      ]
     },
     "CCO-999-YL01-WW": {
       "model": "CCO-999-YL01-WW",
@@ -27,23 +60,71 @@
       "name": "Flower Objet (Sunflower Yellow)",
       "inv01OnHand": 184,
       "inv01Available": 156,
-      "allocated": 28
+      "allocated": 28,
+      "past2WeeksActual": [
+        19,
+        37
+      ],
+      "forecastAvg": 28,
+      "sales": [
+        19,
+        37,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ]
     },
     "CCO-999-OR01-WW": {
       "model": "CCO-999-OR01-WW",
       "shipheroSku": "CCO-999-OR-WW",
       "name": "Flower Objet (Marigold Orange)",
       "inv01OnHand": 184,
-      "inv01Available": 156,
-      "allocated": 28
+      "inv01Available": 153,
+      "allocated": 31,
+      "past2WeeksActual": [
+        27,
+        45
+      ],
+      "forecastAvg": 36,
+      "sales": [
+        27,
+        45,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
     },
     "CCO-999-SV01-WW": {
       "model": "CCO-999-SV01-WW",
       "shipheroSku": "CCO-999-SV-WW",
       "name": "Flower Objet (Chrome Silver)",
       "inv01OnHand": 179,
-      "inv01Available": 95,
-      "allocated": 84
+      "inv01Available": 84,
+      "allocated": 95,
+      "past2WeeksActual": [
+        51,
+        120
+      ],
+      "forecastAvg": 86,
+      "sales": [
+        51,
+        120,
+        86,
+        86,
+        86,
+        86,
+        86,
+        86,
+        86
+      ]
     }
   }
 }

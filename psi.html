@@ -1965,20 +1965,20 @@
         shipheroSku: 'CDO-999-WT-US',
         shipheroName: 'Objet Charger - US(110V)',
         inv01OnHand: 259,
-        inv01Available: 54,
-        inv01Current: 54,
+        inv01Available: 36,
+        inv01Current: 36,
         inv02Current: 2000, // 사용자 입력 데이터(2,000) 기준 고정 관리
-        sales: [74, 82, 85, 90, 95, 110, 115, 100, 95],
+        sales: [127, 276, 202, 202, 202, 202, 202, 202, 202],
         production: ['', '', '', '', '', '', '', '', '']
       },
       'CCO-999-WT01-WW': {
         shipheroSku: 'CCO-999-WT-WW',
         shipheroName: 'Flower Objet (Daisy White)',
         inv01OnHand: 300,
-        inv01Available: 228,
-        inv01Current: 228,
+        inv01Available: 224,
+        inv01Current: 224,
         inv02Current: 2000,
-        sales: [22, 26, 28, 30, 32, 35, 35, 30, 28],
+        sales: [47, 92, 70, 70, 70, 70, 70, 70, 70],
         production: ['', '', '', '', '', '', '', '', '']
       },
       'CCO-999-YL01-WW': {
@@ -1988,27 +1988,27 @@
         inv01Available: 156,
         inv01Current: 156,
         inv02Current: 2000,
-        sales: [19, 22, 24, 25, 28, 30, 30, 26, 25],
+        sales: [19, 37, 28, 28, 28, 28, 28, 28, 28],
         production: ['', '', '', '', '', '', '', '', '']
       },
       'CCO-999-OR01-WW': {
         shipheroSku: 'CCO-999-OR-WW',
         shipheroName: 'Flower Objet (Marigold Orange)',
         inv01OnHand: 184,
-        inv01Available: 156,
-        inv01Current: 156,
+        inv01Available: 153,
+        inv01Current: 153,
         inv02Current: 2000,
-        sales: [16, 19, 22, 24, 25, 28, 28, 24, 22],
+        sales: [27, 45, 36, 36, 36, 36, 36, 36, 36],
         production: ['', '', '', '', '', '', '', '', '']
       },
       'CCO-999-SV01-WW': {
         shipheroSku: 'CCO-999-SV-WW',
         shipheroName: 'Flower Objet (Chrome Silver)',
         inv01OnHand: 179,
-        inv01Available: 95,
-        inv01Current: 95,
+        inv01Available: 84,
+        inv01Current: 84,
         inv02Current: 2000,
-        sales: [32, 38, 40, 42, 45, 50, 50, 45, 40],
+        sales: [51, 120, 86, 86, 86, 86, 86, 86, 86],
         production: ['', '', '', '', '', '', '', '', '']
       }
     };
@@ -2366,6 +2366,7 @@
           psiUserState[dashModel].inv01OnHand = seed.inv01OnHand;
           psiUserState[dashModel].inv01Available = seed.inv01Available;
           psiUserState[dashModel].inv01Current = seed.inv01Available;
+          psiUserState[dashModel].sales = [...seed.sales];
           // I_02는 절대 건드리지 않음!
         }
       });
@@ -2411,9 +2412,13 @@
         const monKey = `${mon.getFullYear()}-${String(mon.getMonth() + 1).padStart(2, '0')}-${String(mon.getDate()).padStart(2, '0')}`;
         const lastMon = localStorage.getItem(PSI_MONDAY_SYNC_KEY);
         const cdoState = psiUserState['CDO-999-WT01-US'];
+        const cdoSeed = SHIPHERO_BASE_SEEDS['CDO-999-WT01-US'];
         const seedChanged = !cdoState ||
-          cdoState.inv01Available !== SHIPHERO_BASE_SEEDS['CDO-999-WT01-US'].inv01Available ||
-          cdoState.inv01Current !== SHIPHERO_BASE_SEEDS['CDO-999-WT01-US'].inv01Available;
+          cdoState.inv01Available !== cdoSeed.inv01Available ||
+          cdoState.inv01Current !== cdoSeed.inv01Available ||
+          !Array.isArray(cdoState.sales) ||
+          cdoState.sales[0] !== cdoSeed.sales[0] ||
+          cdoState.sales[2] !== cdoSeed.sales[2];
         const isNewMonday = lastMon !== monKey;
         if (isNewMonday || seedChanged) {
           applyShipHeroSeedsToState();
@@ -2421,7 +2426,7 @@
         }
         const badge = document.getElementById('psi-sync-badge');
         if (badge) {
-          badge.textContent = `매주 월요일 I_01(Available) 자동 동기화 (기준: ${monKey})`;
+          badge.textContent = `매주 월요일 I_01(Available) · S(출고평균) 자동 동기화 (기준: ${monKey})`;
         }
         // 페이지 로드 시 최신 월요일 스냅샷(shiphero_inventory.json) 및 월요일 도래 시 실시간 GraphQL 자동 동기화
         syncShipHeroLive(true, isNewMonday);
@@ -2495,7 +2500,15 @@
         };
       }
       if (arrayField === 'sales') {
-        psiUserState[model].sales[weekIdx] = Math.max(0, parseInt(rawVal, 10) || 0);
+        const newVal = Math.max(0, parseInt(rawVal, 10) || 0);
+        psiUserState[model].sales[weekIdx] = newVal;
+        // 방식 A: 과거 2주(idx 0 또는 1) 출고수량 수정 시, 최근 출고 평균을 현재 및 미래 6주(idx 2~8)에 자동 반영
+        if (weekIdx === 0 || weekIdx === 1) {
+          const avgPast = Math.round(((Number(psiUserState[model].sales[0]) || 0) + (Number(psiUserState[model].sales[1]) || 0)) / 2);
+          for (let k = 2; k < 9; k++) {
+            psiUserState[model].sales[k] = avgPast;
+          }
+        }
       } else {
         const trimmed = String(rawVal).trim();
         psiUserState[model][arrayField][weekIdx] = trimmed === '' ? '' : Math.max(0, parseInt(trimmed, 10) || 0);
@@ -2687,11 +2700,17 @@
             Object.entries(snap.items).forEach(([dashModel, itemData]) => {
               const onHand = Number(itemData.inv01OnHand);
               const avail = Number(itemData.inv01Available);
+              const snapSales = Array.isArray(itemData.sales) && itemData.sales.length === 9
+                ? itemData.sales.map(Number)
+                : null;
               if (!isNaN(onHand) && !isNaN(avail)) {
                 if (SHIPHERO_BASE_SEEDS[dashModel]) {
                   SHIPHERO_BASE_SEEDS[dashModel].inv01OnHand = onHand;
                   SHIPHERO_BASE_SEEDS[dashModel].inv01Available = avail;
                   SHIPHERO_BASE_SEEDS[dashModel].inv01Current = avail;
+                  if (snapSales) {
+                    SHIPHERO_BASE_SEEDS[dashModel].sales = [...snapSales];
+                  }
                 }
                 if (!psiUserState[dashModel]) {
                   const seed = SHIPHERO_BASE_SEEDS[dashModel] || { sales: [0,0,0,0,0,0,0,0,0], production: ['','','','','','','','',''], inv02Current: 2000 };
@@ -2700,13 +2719,16 @@
                     inv01Available: avail,
                     inv01Current: avail,
                     inv02Current: psiLockedInv02Map[dashModel] !== undefined ? psiLockedInv02Map[dashModel] : seed.inv02Current,
-                    sales: [...seed.sales],
+                    sales: snapSales ? [...snapSales] : [...seed.sales],
                     production: [...seed.production]
                   };
                 } else {
                   psiUserState[dashModel].inv01OnHand = onHand;
                   psiUserState[dashModel].inv01Available = avail;
                   psiUserState[dashModel].inv01Current = avail;
+                  if (snapSales) {
+                    psiUserState[dashModel].sales = [...snapSales];
+                  }
                   // I_02는 절대 건드리지 않음!
                 }
                 updatedCount++;
@@ -3078,14 +3100,14 @@
                       </td>
                     </tr>
 
-                    <!-- Row 2: S (Sales - 주간 출고수량) -->
+                    <!-- Row 2: S (Sales - 과거 2주 ShipHero 실제 출고수량 + 현재/미래 6주 최근 출고 평균 자동 반영) -->
                     <tr class="hover:bg-[var(--secondary)]/30 transition-colors">
                       <td class="py-1.5 px-2.5 border-r border-[var(--border)]">
                         <div class="flex items-center justify-between">
                           <span class="font-extrabold text-[var(--foreground)]">S</span>
-                          <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Sales</span>
+                          <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-sky-500/15 text-sky-700 dark:text-sky-300">출고실적·평균</span>
                         </div>
-                        <div class="text-[10px] text-[var(--muted-foreground)]">주간 판매량 (출고수량)</div>
+                        <div class="text-[10px] text-[var(--muted-foreground)] leading-tight mt-0.5">과거2주: 실제 출고 / 미래: 최근 출고평균</div>
                       </td>
                       ${PSI_WEEKS.map((wk, w) => {
                         const sVal = calc.sales[w];
