@@ -3,97 +3,76 @@
   "isoYear": 2026,
   "weekNum": 49,
   "weekCode": "49W",
-  "salesRule": "Method A: Past 2W actual ShipHero shipments + Current/Future 6W recent shipment average",
-  "syncedAt": "2026-11-30T17:55:06+09:00",
+  "salesRule": "Method A (Mid-week 2026-12-05): Past 2W (47W~48W) + Current 49W (11/30~12/05) actual ShipHero shipments, Future 6W (50W~55W) set to 3-week average",
+  "syncedAt": "2026-12-05T15:01:00+09:00",
   "items": {
     "CDO-999-WT01-US": {
       "model": "CDO-999-WT01-US",
       "shipheroSku": "CDO-999-WT-US",
       "name": "Objet Charger (US/Canada)",
-      "inv01OnHand": 259,
-      "inv01Available": 36,
-      "allocated": 223,
+      "inv01OnHand": 787,
+      "inv01Available": 656,
+      "allocated": 131,
       "past2WeeksActual": [
         127,
         276
       ],
-      "forecastAvg": 202,
+      "currentWeekActual": 370,
+      "forecastAvg": 258,
       "sales": [
         127,
         276,
-        202,
-        202,
-        202,
-        202,
-        202,
-        202,
-        202
+        370,
+        258,
+        258,
+        258,
+        258,
+        258,
+        258
       ]
     },
     "CCO-999-WT01-WW": {
       "model": "CCO-999-WT01-WW",
       "shipheroSku": "CCO-999-WT-WW",
       "name": "Flower Objet (Daisy White)",
-      "inv01OnHand": 300,
-      "inv01Available": 224,
-      "allocated": 76,
+      "inv01OnHand": 270,
+      "inv01Available": 238,
+      "allocated": 32,
       "past2WeeksActual": [
         47,
         92
       ],
-      "forecastAvg": 70,
+      "currentWeekActual": 126,
+      "forecastAvg": 88,
       "sales": [
         47,
         92,
-        70,
-        70,
-        70,
-        70,
-        70,
-        70,
-        70
+        126,
+        88,
+        88,
+        88,
+        88,
+        88,
+        88
       ]
     },
     "CCO-999-YL01-WW": {
       "model": "CCO-999-YL01-WW",
       "shipheroSku": "CCO-999-YL-WW",
       "name": "Flower Objet (Sunflower Yellow)",
-      "inv01OnHand": 184,
-      "inv01Available": 156,
-      "allocated": 28,
+      "inv01OnHand": 228,
+      "inv01Available": 199,
+      "allocated": 29,
       "past2WeeksActual": [
         19,
         37
       ],
-      "forecastAvg": 28,
+      "currentWeekActual": 52,
+      "forecastAvg": 36,
       "sales": [
         19,
         37,
-        28,
-        28,
-        28,
-        28,
-        28,
-        28,
-        28
-      ]
-    },
-    "CCO-999-OR01-WW": {
-      "model": "CCO-999-OR01-WW",
-      "shipheroSku": "CCO-999-OR-WW",
-      "name": "Flower Objet (Marigold Orange)",
-      "inv01OnHand": 184,
-      "inv01Available": 153,
-      "allocated": 31,
-      "past2WeeksActual": [
-        27,
-        45
-      ],
-      "forecastAvg": 36,
-      "sales": [
-        27,
-        45,
-        36,
+        52,
         36,
         36,
         36,
@@ -102,28 +81,54 @@
         36
       ]
     },
+    "CCO-999-OR01-WW": {
+      "model": "CCO-999-OR01-WW",
+      "shipheroSku": "CCO-999-OR-WW",
+      "name": "Flower Objet (Marigold Orange)",
+      "inv01OnHand": 230,
+      "inv01Available": 209,
+      "allocated": 21,
+      "past2WeeksActual": [
+        27,
+        45
+      ],
+      "currentWeekActual": 51,
+      "forecastAvg": 41,
+      "sales": [
+        27,
+        45,
+        51,
+        41,
+        41,
+        41,
+        41,
+        41,
+        41
+      ]
+    },
     "CCO-999-SV01-WW": {
       "model": "CCO-999-SV01-WW",
       "shipheroSku": "CCO-999-SV-WW",
       "name": "Flower Objet (Chrome Silver)",
-      "inv01OnHand": 179,
-      "inv01Available": 84,
-      "allocated": 95,
+      "inv01OnHand": 314,
+      "inv01Available": 252,
+      "allocated": 62,
       "past2WeeksActual": [
         51,
         120
       ],
-      "forecastAvg": 86,
+      "currentWeekActual": 154,
+      "forecastAvg": 108,
       "sales": [
         51,
         120,
-        86,
-        86,
-        86,
-        86,
-        86,
-        86,
-        86
+        154,
+        108,
+        108,
+        108,
+        108,
+        108,
+        108
       ]
     }
   }
