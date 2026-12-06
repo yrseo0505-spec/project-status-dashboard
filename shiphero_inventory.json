@@ -1,129 +1,129 @@
 {
-  "mondayDate": "2026-11-30",
+  "mondayDate": "2026-12-07",
   "isoYear": 2026,
-  "weekNum": 49,
-  "weekCode": "49W",
+  "weekNum": 50,
+  "weekCode": "50W",
   "salesRule": "Method A: Past 2W actual ShipHero shipments + Current/Future 6W recent shipment average",
-  "syncedAt": "2026-11-30T17:55:06+09:00",
+  "syncedAt": "2026-12-07T08:30:02+09:00",
   "items": {
     "CDO-999-WT01-US": {
       "model": "CDO-999-WT01-US",
       "shipheroSku": "CDO-999-WT-US",
       "name": "Objet Charger (US/Canada)",
-      "inv01OnHand": 259,
-      "inv01Available": 36,
-      "allocated": 223,
+      "inv01OnHand": 684,
+      "inv01Available": 538,
+      "allocated": 146,
       "past2WeeksActual": [
-        127,
-        276
-      ],
-      "forecastAvg": 202,
-      "sales": [
-        127,
         276,
-        202,
-        202,
-        202,
-        202,
-        202,
-        202,
-        202
+        529
+      ],
+      "forecastAvg": 402,
+      "sales": [
+        276,
+        529,
+        402,
+        402,
+        402,
+        402,
+        402,
+        402,
+        402
       ]
     },
     "CCO-999-WT01-WW": {
       "model": "CCO-999-WT01-WW",
       "shipheroSku": "CCO-999-WT-WW",
       "name": "Flower Objet (Daisy White)",
-      "inv01OnHand": 300,
-      "inv01Available": 224,
-      "allocated": 76,
+      "inv01OnHand": 240,
+      "inv01Available": 179,
+      "allocated": 61,
       "past2WeeksActual": [
-        47,
-        92
-      ],
-      "forecastAvg": 70,
-      "sales": [
-        47,
         92,
-        70,
-        70,
-        70,
-        70,
-        70,
-        70,
-        70
+        177
+      ],
+      "forecastAvg": 134,
+      "sales": [
+        92,
+        177,
+        134,
+        134,
+        134,
+        134,
+        134,
+        134,
+        134
       ]
     },
     "CCO-999-YL01-WW": {
       "model": "CCO-999-YL01-WW",
       "shipheroSku": "CCO-999-YL-WW",
       "name": "Flower Objet (Sunflower Yellow)",
-      "inv01OnHand": 184,
-      "inv01Available": 156,
-      "allocated": 28,
+      "inv01OnHand": 205,
+      "inv01Available": 187,
+      "allocated": 18,
       "past2WeeksActual": [
-        19,
-        37
-      ],
-      "forecastAvg": 28,
-      "sales": [
-        19,
         37,
-        28,
-        28,
-        28,
-        28,
-        28,
-        28,
-        28
+        86
+      ],
+      "forecastAvg": 62,
+      "sales": [
+        37,
+        86,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62,
+        62
       ]
     },
     "CCO-999-OR01-WW": {
       "model": "CCO-999-OR01-WW",
       "shipheroSku": "CCO-999-OR-WW",
       "name": "Flower Objet (Marigold Orange)",
-      "inv01OnHand": 184,
-      "inv01Available": 153,
-      "allocated": 31,
+      "inv01OnHand": 214,
+      "inv01Available": 199,
+      "allocated": 15,
       "past2WeeksActual": [
-        27,
-        45
-      ],
-      "forecastAvg": 36,
-      "sales": [
-        27,
         45,
-        36,
-        36,
-        36,
-        36,
-        36,
-        36,
-        36
+        73
+      ],
+      "forecastAvg": 59,
+      "sales": [
+        45,
+        73,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59,
+        59
       ]
     },
     "CCO-999-SV01-WW": {
       "model": "CCO-999-SV01-WW",
       "shipheroSku": "CCO-999-SV-WW",
       "name": "Flower Objet (Chrome Silver)",
-      "inv01OnHand": 179,
-      "inv01Available": 84,
-      "allocated": 95,
+      "inv01OnHand": 270,
+      "inv01Available": 213,
+      "allocated": 57,
       "past2WeeksActual": [
-        51,
-        120
-      ],
-      "forecastAvg": 86,
-      "sales": [
-        51,
         120,
-        86,
-        86,
-        86,
-        86,
-        86,
-        86,
-        86
+        216
+      ],
+      "forecastAvg": 168,
+      "sales": [
+        120,
+        216,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168,
+        168
       ]
     }
   }
