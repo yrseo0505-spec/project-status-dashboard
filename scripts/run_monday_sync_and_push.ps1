@@ -13,8 +13,8 @@ if (Test-Path $EnvFile) {
 
 python (Join-Path $PSScriptRoot "sync_shiphero_monday.py")
 
-git add shiphero_inventory.json psi.html index.html
-$diff = git status --porcelain shiphero_inventory.json psi.html index.html
+git add shiphero_inventory.json psi.html
+$diff = git status --porcelain shiphero_inventory.json psi.html
 if ($diff) {
   $today = Get-Date -Format "yyyy-MM-dd"
   git commit -m "chore(psi): auto-sync Monday ShipHero I_01 inventory ($today)"

@@ -5,7 +5,7 @@ Weekly Monday ShipHero I_01 Inventory & Weekly Sales (S) Sync Script.
 2. Fetches past 2 completed weeks' actual order shipments from ShipHero inventory_changes.
 3. Sets S[0..1] to past 2 weeks' actual shipments, and S[2..8] (current + future 6 weeks)
    to the average of the past 2 weeks' shipments (Method A).
-4. Writes shiphero_inventory.json and updates fallback seeds in psi.html and index.html.
+4. Writes shiphero_inventory.json and updates fallback seeds in psi.html.
 """
 import datetime
 import json
@@ -263,7 +263,6 @@ def main():
         f.write("\n")
 
     update_html_seeds(os.path.join(repo_root, "psi.html"), items, monday_str)
-    update_html_seeds(os.path.join(repo_root, "index.html"), items, monday_str)
 
     summary = ", ".join(
         f"{m}: AV={items[m]['inv01Available']}(OH={items[m]['inv01OnHand']}) / S={items[m]['sales'][:3]}.."

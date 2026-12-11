@@ -123,7 +123,7 @@
         <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
           암호화 보호 문서 (AES/SHA-256)
         </span>
-        <h1 class="text-xl font-bold text-[var(--foreground)]">프로젝트 현황판 보안 인증</h1>
+        <h1 class="text-xl font-bold text-[var(--foreground)]">PSI 수급·재고 대시보드 보안 인증</h1>
         <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
           이 페이지는 사내 보안 데이터 보호를 위해 암호화되어 있습니다.<br/>열람 및 동기화 권한 확인을 위해 암호를 입력해 주세요.
         </p>
@@ -160,7 +160,7 @@
           id="unlock-btn"
           class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
         >
-          <span>잠금 해제 및 현황판 열기</span>
+          <span>잠금 해제 및 대시보드 열기</span>
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
       </form>
@@ -191,11 +191,8 @@
 
       <!-- Page Navigation & Actions -->
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Top Menu Navigation between Project Dashboard and PSI Page -->
+        <!-- Top Menu Navigation between Master Plan and PSI Page -->
         <div class="inline-flex rounded-xl bg-[var(--background)] p-1 border border-[var(--border)]">
-          <a href="index.html#kanban" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            📊 프로젝트 현황판
-          </a>
           <a href="masterplan.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
             🗓️ Master Plan
           </a>
@@ -500,7 +497,7 @@
       document.getElementById('pw-input').value = '';
       document.getElementById('dashboard-root').classList.add('hidden');
       document.getElementById('lock-screen').classList.remove('hidden');
-      document.title = '프로젝트 현황판 (보안 잠금)';
+      document.title = 'PSI 주간 수급·재고 대시보드 (보안 잠금)';
       document.getElementById('pw-input').focus();
     }
 
