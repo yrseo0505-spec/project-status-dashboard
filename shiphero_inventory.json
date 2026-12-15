@@ -1,129 +1,129 @@
 {
-  "mondayDate": "2026-12-07",
+  "mondayDate": "2026-12-14",
   "isoYear": 2026,
-  "weekNum": 50,
-  "weekCode": "50W",
+  "weekNum": 51,
+  "weekCode": "51W",
   "salesRule": "Method A: Past 2W actual ShipHero shipments + Current/Future 6W recent shipment average",
-  "syncedAt": "2026-12-07T08:30:02+09:00",
+  "syncedAt": "2026-12-16T08:38:35+09:00",
   "items": {
     "CDO-999-WT01-US": {
       "model": "CDO-999-WT01-US",
       "shipheroSku": "CDO-999-WT-US",
       "name": "Objet Charger (US/Canada)",
-      "inv01OnHand": 684,
-      "inv01Available": 538,
-      "allocated": 146,
+      "inv01OnHand": 240,
+      "inv01Available": 227,
+      "allocated": 13,
       "past2WeeksActual": [
-        276,
-        529
-      ],
-      "forecastAvg": 402,
-      "sales": [
-        276,
         529,
-        402,
-        402,
-        402,
-        402,
-        402,
-        402,
-        402
+        411
+      ],
+      "forecastAvg": 470,
+      "sales": [
+        529,
+        411,
+        470,
+        470,
+        470,
+        470,
+        470,
+        470,
+        470
       ]
     },
     "CCO-999-WT01-WW": {
       "model": "CCO-999-WT01-WW",
       "shipheroSku": "CCO-999-WT-WW",
       "name": "Flower Objet (Daisy White)",
-      "inv01OnHand": 240,
-      "inv01Available": 179,
-      "allocated": 61,
+      "inv01OnHand": 441,
+      "inv01Available": 438,
+      "allocated": 3,
       "past2WeeksActual": [
-        92,
-        177
-      ],
-      "forecastAvg": 134,
-      "sales": [
-        92,
         177,
-        134,
-        134,
-        134,
-        134,
-        134,
-        134,
-        134
+        155
+      ],
+      "forecastAvg": 166,
+      "sales": [
+        177,
+        155,
+        166,
+        166,
+        166,
+        166,
+        166,
+        166,
+        166
       ]
     },
     "CCO-999-YL01-WW": {
       "model": "CCO-999-YL01-WW",
       "shipheroSku": "CCO-999-YL-WW",
       "name": "Flower Objet (Sunflower Yellow)",
-      "inv01OnHand": 205,
-      "inv01Available": 187,
-      "allocated": 18,
+      "inv01OnHand": 317,
+      "inv01Available": 315,
+      "allocated": 2,
       "past2WeeksActual": [
-        37,
-        86
-      ],
-      "forecastAvg": 62,
-      "sales": [
-        37,
         86,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62,
-        62
+        50
+      ],
+      "forecastAvg": 68,
+      "sales": [
+        86,
+        50,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68,
+        68
       ]
     },
     "CCO-999-OR01-WW": {
       "model": "CCO-999-OR01-WW",
       "shipheroSku": "CCO-999-OR-WW",
       "name": "Flower Objet (Marigold Orange)",
-      "inv01OnHand": 214,
-      "inv01Available": 199,
-      "allocated": 15,
+      "inv01OnHand": 331,
+      "inv01Available": 328,
+      "allocated": 3,
       "past2WeeksActual": [
-        45,
-        73
-      ],
-      "forecastAvg": 59,
-      "sales": [
-        45,
         73,
-        59,
-        59,
-        59,
-        59,
-        59,
-        59,
-        59
+        43
+      ],
+      "forecastAvg": 58,
+      "sales": [
+        73,
+        43,
+        58,
+        58,
+        58,
+        58,
+        58,
+        58,
+        58
       ]
     },
     "CCO-999-SV01-WW": {
       "model": "CCO-999-SV01-WW",
       "shipheroSku": "CCO-999-SV-WW",
       "name": "Flower Objet (Chrome Silver)",
-      "inv01OnHand": 270,
-      "inv01Available": 213,
-      "allocated": 57,
+      "inv01OnHand": 657,
+      "inv01Available": 651,
+      "allocated": 6,
       "past2WeeksActual": [
-        120,
-        216
-      ],
-      "forecastAvg": 168,
-      "sales": [
-        120,
         216,
-        168,
-        168,
-        168,
-        168,
-        168,
-        168,
-        168
+        175
+      ],
+      "forecastAvg": 196,
+      "sales": [
+        216,
+        175,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196,
+        196
       ]
     }
   }
