@@ -416,7 +416,11 @@
 
     function normalizePsiModelName(model) {
       const m = String(model || '').trim();
-      return PSI_MODEL_ALIAS_MAP[m] || m;
+      if (PSI_MODEL_ALIAS_MAP[m]) return PSI_MODEL_ALIAS_MAP[m];
+      const cleaned = m.replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, '');
+      const upper = cleaned.toUpperCase();
+      if (PSI_MODEL_ALIAS_MAP[upper]) return PSI_MODEL_ALIAS_MAP[upper];
+      return cleaned.replace(/^((?:CDO|CCO)-999-(?:WT|YL|OR|SV))01-(US|WW)$/i, '$1-$2');
     }
 
     function normalizeRawDataModels(rows) {
@@ -1927,7 +1931,7 @@
     // - 표시 기간: 과거 2주 (44W, 45W) + 현재 (46W) + 미래 6주 (47W ~ 52W) = 총 9주
     // - 4개 행 구조: P (Production) / S (Sales) / I_01 (ShipHero) / I_02 (BJ-AS)
     // - I_01 : ShipHero의 재고로 US 3PL에 위치, 매주 월요일 업데이트, 주간 판매량 기준 과부족 정리 (과부족 = I_01 - S), 3주 LT
-    // - I_02 : BJ-AS의 재고로 KR에 위치, 사용자 수기 입력 데이터 기준 고정 관리(자동 변경 금지), 주간 판매량 기준 과부족 정리 (과부족 = I_02 - I_01 - S), 12주 LT
+    // - I_02 : BJ-AS의 재고로 KR에 위치, 사용자 수기 입력 데이터 기준 고정 관리(자동 변경 금지), I_01 재고 감안 주간 판매량 기준 과부족 정리 (과부족 = I_02 + I_01 - S), 12주 LT
     // =========================================================================
     const PSI_LT_INV01 = 3;  // I_01 (ShipHero) 리드타임: 3주 LT
     const PSI_LT_INV02 = 12; // I_02 (BJ-AS) 리드타임: 12주 LT
@@ -2152,7 +2156,7 @@
         item: row.item,
         status: row.status,
         image: row.image || '',
-        shipheroSku: saved.shipheroSku || seed.shipheroSku,
+        shipheroSku: normalizePsiModelName(saved.shipheroSku || seed.shipheroSku),
         shipheroName: saved.shipheroName || seed.shipheroName,
         inv01OnHand: saved.inv01OnHand !== undefined ? Number(saved.inv01OnHand) : (seed.inv01OnHand || seed.inv01Current || 0),
         inv01Available: availVal,
@@ -2173,8 +2177,8 @@
      *    - 미래 6주(47w~52w) 재고 차감: I_01[w] = I_01[w-1] - S[w-1]
      *    - 주간 판매량 기준 과부족 공식: [ 과부족 = I_01 - S ] (즉, 각 주차 w의 I_01[w] - S[w])
      * 2. I_02 (BJ-AS 재고, KR, 12주 LT):
-     *    - I_02 재고 수량은 자동 변경 금지! 사용자가 입력한 데이터(entry.inv02Current, 예: 2,000) 그대로 고정 표시
-     *    - 주간 판매량 기준 과부족 공식: [ 과부족 = I_02 - I_01 - S ] (즉, 각 주차 w의 I_02[w] - I_01[w] - S[w])
+     *    - I_02 재고 수량은 자동 변경 금지! 사용자가 입력한 데이터(entry.inv02Current) 그대로 고정 표시
+     *    - I_01 재고를 감안한 주간 판매량 기준 과부족 공식: [ 과부족 = I_02 + I_01 - S ] (즉, 각 주차 w의 I_02[w] + I_01[w] - S[w])
      */
     function calculatePsiProjection(entry) {
       const sales = entry.sales.map(v => Math.max(0, Number(v) || 0));
@@ -2183,7 +2187,7 @@
       const inv01 = new Array(9).fill(0);
       const inv02 = new Array(9).fill(0);
       const i01Diff = new Array(9).fill(0); // 과부족 = I_01 - S
-      const i02Diff = new Array(9).fill(0); // 과부족 = I_02 - I_01 - S
+      const i02Diff = new Array(9).fill(0); // 과부족 = I_02 + I_01 - S
       const inv01WeekStatus = new Array(9).fill(null);
       const inv02WeekStatus = new Array(9).fill(null);
       const inv02ProdSchedule = [];
@@ -2215,12 +2219,12 @@
         inv02[w] = entry.inv02Current;
       }
 
-      // 3) 첨부 이미지 공식에 따른 주차별 과부족 산출
+      // 3) 주차별 과부족 산출
       //    - I_01 과부족 = I_01 - S
-      //    - I_02 과부족 = I_02 - I_01 - S
+      //    - I_02 과부족 = I_02 + I_01 - S (I_01 재고 감안, 뒤의 주차로 갈수록 S만큼 차감)
       for (let w = 0; w < 9; w++) {
         const d01 = inv01[w] - sales[w];
-        const d02 = inv02[w] - inv01[w] - sales[w];
+        const d02 = inv02[w] + inv01[w] - sales[w];
         i01Diff[w] = d01;
         i02Diff[w] = d02;
 
@@ -2321,7 +2325,7 @@
           code: 'I02_SHORT',
           badge: '🟣 I_02 과부족 마이너스 (12주 LT 발주)',
           badgeCls: 'bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/30',
-          actionMsg: `I_02 과부족(I_02-I_01-S = ${minFutureI02Diff.toLocaleString()}) 기준 생산 발주(P, 12주 LT) 검토 필요`
+          actionMsg: `I_02 과부족(I_02+I_01-S = ${minFutureI02Diff.toLocaleString()}) 기준 생산 발주(P, 12주 LT) 검토 필요`
         };
       }
 
@@ -2357,15 +2361,16 @@
       const shipheroSet = new Set(Object.keys(SHIPHERO_BASE_SEEDS));
       const orderKeys = Object.keys(SHIPHERO_BASE_SEEDS);
       const filtered = RAW_DATA.filter(r => {
-        if (String(r.model || '').toUpperCase().startsWith('CFO')) return false;
+        const normM = normalizePsiModelName(r.model);
+        if (normM.toUpperCase().startsWith('CFO')) return false;
         if (psiScope === 'shiphero') {
-          return shipheroSet.has(r.model);
+          return shipheroSet.has(normM);
         }
-        return r.status === '판매' || shipheroSet.has(r.model);
+        return r.status === '판매' || shipheroSet.has(normM);
       });
       return filtered.sort((a, b) => {
-        const ia = orderKeys.indexOf(a.model);
-        const ib = orderKeys.indexOf(b.model);
+        const ia = orderKeys.indexOf(normalizePsiModelName(a.model));
+        const ib = orderKeys.indexOf(normalizePsiModelName(b.model));
         if (ia !== -1 && ib !== -1) return ia - ib;
         if (ia !== -1) return -1;
         if (ib !== -1) return 1;
@@ -2884,7 +2889,7 @@
 
           <div onclick="setPsiStatusFilter('I02_SHORT')" class="cursor-pointer p-3 rounded-xl border transition-all ${psiStatusFilter === 'I02_SHORT' ? 'border-purple-500 bg-purple-500/10' : 'border-[var(--border)] bg-[var(--background)] hover:border-purple-500/40'}">
             <div class="flex items-center justify-between text-[11px] text-purple-600 dark:text-purple-400 font-bold">
-              <span>🟣 I_02 과부족 (I_02 - I_01 - S)</span>
+              <span>🟣 I_02 과부족 (I_02 + I_01 - S)</span>
               <span class="font-mono">12주 LT</span>
             </div>
             <div class="mt-1 flex items-baseline gap-1.5">
@@ -2962,8 +2967,8 @@
             <div class="flex items-center gap-2 flex-wrap">
               <span class="w-2 h-2 rounded-full bg-purple-500"></span>
               <span class="font-semibold text-[var(--foreground)]">- I_02 :</span>
-              <span class="text-[var(--muted-foreground)]">BJ-AS의 재고로 KR에 위치(수기 입력 고정), 주간 판매량 기준으로 과부족 정리</span>
-              <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-mono font-bold">(과부족 = I_02 - I_01 - S)</span>
+              <span class="text-[var(--muted-foreground)]">BJ-AS의 재고로 KR에 위치(수기 입력 고정), I_01 재고 감안 주간 판매량 기준 과부족 정리</span>
+              <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-mono font-bold">(과부족 = I_02 + I_01 - S)</span>
               <span class="font-semibold text-[var(--foreground)]">, 12주 LT (위 현황을 바탕으로 발주 진행)</span>
             </div>
           </div>
@@ -3017,7 +3022,9 @@
               </thead>
               <tbody class="divide-y divide-[var(--border)]">
                 ${filteredList.map(({ entry, calc }) => {
-                  const mEsc = escapeHtml(entry.model);
+                  const cleanModel = normalizePsiModelName(entry.model);
+                  const cleanSku = normalizePsiModelName(entry.shipheroSku);
+                  const mEsc = escapeHtml(cleanModel);
                   return `
                     <!-- Row 1: P (Production - 빈칸 수동 입력, 12주 LT) -->
                     <tr class="hover:bg-[var(--secondary)]/30 transition-colors">
@@ -3030,7 +3037,7 @@
                             <div class="min-w-0">
                               <div class="flex items-center gap-1 flex-wrap">
                                 ${buyerBadge(entry.buyer)}
-                                <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-indigo-500/10 text-indigo-500">${escapeHtml(entry.shipheroSku)}</span>
+                                <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-indigo-500/10 text-indigo-500">${escapeHtml(cleanSku)}</span>
                               </div>
                               <div class="font-extrabold text-[var(--foreground)] text-xs mt-1 truncate" title="${mEsc}">${mEsc}</div>
                               <div class="text-[11px] text-[var(--muted-foreground)] truncate" title="${escapeHtml(entry.shipheroName)}">${escapeHtml(entry.shipheroName)}</div>
@@ -3135,7 +3142,7 @@
                         </div>
                         <div class="text-[10px] font-mono text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)] space-y-0.5">
                           <div>· ${PSI_WEEKS[2]?.code || '48w'} I_01-S = <b class="text-[var(--foreground)]">${calc.currI01Diff >= 0 ? '+' : ''}${calc.currI01Diff.toLocaleString()}</b></div>
-                          <div>· ${PSI_WEEKS[2]?.code || '48w'} I_02-I_01-S = <b class="text-[var(--foreground)]">${calc.currI02Diff >= 0 ? '+' : ''}${calc.currI02Diff.toLocaleString()}</b></div>
+                          <div>· ${PSI_WEEKS[2]?.code || '48w'} I_02+I_01-S = <b class="text-[var(--foreground)]">${calc.currI02Diff >= 0 ? '+' : ''}${calc.currI02Diff.toLocaleString()}</b></div>
                         </div>
                         ${calc.inv02ProdSchedule.length > 0 ? `
                           <div class="p-1.5 rounded-lg bg-purple-500/10 border border-purple-500/25 text-[10px] text-purple-600 dark:text-purple-300 space-y-0.5">
@@ -3197,14 +3204,14 @@
                       }).join('')}
                     </tr>
 
-                    <!-- Row 4: I_02 (BJ-AS 재고, 변경 금지 고정, 과부족 = I_02 - I_01 - S, 12주 LT) -->
+                    <!-- Row 4: I_02 (BJ-AS 재고, 변경 금지 고정, 과부족 = I_02 + I_01 - S, 12주 LT) -->
                     <tr class="border-b-2 border-[var(--border)] hover:bg-[var(--secondary)]/30 transition-colors">
                       <td class="py-1.5 px-2.5 border-r border-[var(--border)] bg-amber-500/5">
                         <div class="flex items-center justify-between">
                           <span class="font-extrabold text-amber-600 dark:text-amber-400">I_02</span>
                           <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-purple-500/15 text-purple-600 dark:text-purple-300">12주 LT</span>
                         </div>
-                        <div class="text-[10px] text-[var(--muted-foreground)]">과부족 = I_02 - I_01 - S</div>
+                        <div class="text-[10px] text-[var(--muted-foreground)]">과부족 = I_02 + I_01 - S</div>
                       </td>
                       ${PSI_WEEKS.map((wk, w) => {
                         const i02 = calc.inv02[w];
@@ -3215,7 +3222,7 @@
                         const tdBg = wk.phase === 'current' ? 'bg-emerald-500/10' : (wk.phase === 'past' ? 'bg-purple-500/5' : '');
                         return `
                           <td class="py-1.5 px-1.5 text-center border-r border-[var(--border)] font-mono space-y-0.5 ${tdBg}"
-                              title="${wk.code} I_02(${i02}) - I_01(${i01}) - S(${sVal}) = 과부족 ${d02}">
+                              title="${wk.code} I_02(${i02}) + I_01(${i01}) - S(${sVal}) = 과부족 ${d02}">
                             <div class="font-bold text-[var(--foreground)]">${i02.toLocaleString()}</div>
                             <div class="inline-block px-1.5 py-0.2 rounded border text-[9px] font-sans font-bold leading-tight ${st02.cls}">
                               ${st02.label}
@@ -3435,7 +3442,7 @@
           'S (주간판매)': sumS,
           'I_01 (ShipHero 재고)': sumI01,
           'I_01 과부족 (I_01-S)': sumDiff01,
-          'I_02 과부족 (I_02-I_01-S)': sumDiff02,
+          'I_02 과부족 (I_02+I_01-S)': sumDiff02,
           'P (생산발주)': sumP
         };
       });
@@ -3525,7 +3532,10 @@
 
     function renderPsiMainView(filteredRows) {
       const shipheroSet = new Set(Object.keys(SHIPHERO_BASE_SEEDS));
-      const baseRows = filteredRows.filter(r => !String(r.model || '').toUpperCase().startsWith('CFO') && (shipheroSet.has(r.model) || r.status === '판매'));
+      const baseRows = filteredRows.filter(r => {
+        const normM = normalizePsiModelName(r.model);
+        return !normM.toUpperCase().startsWith('CFO') && (shipheroSet.has(normM) || r.status === '판매');
+      });
       const rowsToUse = baseRows.length > 0 ? baseRows : getPsiTargetRows();
       const entriesWithCalc = rowsToUse.map(r => {
         const entry = getPsiEntryForModel(r);
@@ -3536,7 +3546,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4 animate-fade">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-[var(--foreground)]">📦 PSI (P · S · I_01 · I_02) 상세 뷰</h3>
-            <span class="text-xs text-[var(--muted-foreground)]">I_01 과부족 = I_01 - S (3주 LT) &nbsp;|&nbsp; I_02 과부족 = I_02 - I_01 - S (12주 LT)</span>
+            <span class="text-xs text-[var(--muted-foreground)]">I_01 과부족 = I_01 - S (3주 LT) &nbsp;|&nbsp; I_02 과부족 = I_02 + I_01 - S (12주 LT)</span>
           </div>
           ${buildPsiDashboardHtml(entriesWithCalc)}
         </div>
