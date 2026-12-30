@@ -99,17 +99,7 @@
 
   <!-- Security Lock Screen (orna Analytics Style) -->
   <div id="lock-screen" class="fixed inset-0 z-50 bg-[var(--background)] flex flex-col">
-    <div class="w-full bg-black text-white h-[52px] px-5 flex items-center justify-between border-b border-neutral-800 shrink-0">
-      <div class="flex items-center gap-2.5">
-        <span class="w-7 h-7 rounded-lg bg-[#FF4D2A] flex items-center justify-center">
-          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="3.2"/>
-            <circle cx="16.4" cy="7.6" r="2.2" fill="#FF4D2A"/>
-          </svg>
-        </span>
-        <span class="text-[19px] font-black tracking-tight leading-none">orna</span>
-        <span class="text-xs font-medium text-neutral-400 leading-none pt-0.5">PSI Analytics</span>
-      </div>
+    <div class="w-full bg-black text-white h-[52px] px-5 flex items-center justify-end border-b border-neutral-800 shrink-0">
       <span class="px-2.5 py-1 rounded-lg bg-[#1A1B1E] border border-[#2C2D33] text-[11px] text-neutral-300">🔒 보안 인증 필요</span>
     </div>
 
@@ -179,19 +169,8 @@
     <!-- 1. Top Black Navigation Bar (orna Analytics Style) -->
     <nav class="sticky top-0 z-40 w-full bg-black text-white border-b border-neutral-800">
       <div class="max-w-[1680px] mx-auto px-4 md:px-6 h-[52px] flex items-center justify-between gap-3">
-        <!-- Left: Brand + Sync Status Pill -->
+        <!-- Left: Sync Status Pill -->
         <div class="flex items-center gap-3 min-w-0">
-          <a href="psi.html" class="flex items-center gap-2 shrink-0">
-            <span class="w-7 h-7 rounded-lg bg-[#FF4D2A] flex items-center justify-center shadow-xs">
-              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="3.2"/>
-                <circle cx="16.4" cy="7.6" r="2.2" fill="#FF4D2A"/>
-              </svg>
-            </span>
-            <span class="text-[19px] font-black tracking-tight text-white leading-none">orna</span>
-            <span class="text-xs font-medium text-neutral-400 leading-none pt-0.5 hidden sm:inline">PSI Analytics</span>
-          </a>
-
           <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1B1E] border border-[#2C2D33] text-[11px] text-neutral-200 truncate">
             <svg class="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
             <span id="psi-sync-badge" class="truncate">매주 월요일 I_01(Available) 자동 동기화</span>
