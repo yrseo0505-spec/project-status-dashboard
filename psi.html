@@ -2177,8 +2177,9 @@
      *    - 미래 6주(47w~52w) 재고 차감: I_01[w] = I_01[w-1] - S[w-1]
      *    - 주간 판매량 기준 과부족 공식: [ 과부족 = I_01 - S ] (즉, 각 주차 w의 I_01[w] - S[w])
      * 2. I_02 (BJ-AS 재고, KR, 12주 LT):
-     *    - I_02 재고 수량은 자동 변경 금지! 사용자가 입력한 데이터(entry.inv02Current) 그대로 고정 표시
-     *    - I_01 재고를 감안한 주간 판매량 기준 과부족 공식: [ 과부족 = I_02 + I_01 - S ] (즉, 각 주차 w의 I_02[w] + I_01[w] - S[w])
+     *    - 기준 수기 재고(entry.inv02Current)는 자동 변경 금지(입력값 고정)
+     *    - 주차별 표시 재고는 I_01 재고를 합산한 통합 기초재고(현재 주차 = I_02 + I_01) 기준으로 I_01과 동일하게 과거 2주 역산(+S), 미래 6주 차감(-S)
+     *    - 주간 판매량 기준 과부족 공식: [ 과부족 = (I_02 + I_01) - S ] (즉, 각 주차 w의 통합재고 inv02[w] - S[w])
      */
     function calculatePsiProjection(entry) {
       const sales = entry.sales.map(v => Math.max(0, Number(v) || 0));
@@ -2187,7 +2188,7 @@
       const inv01 = new Array(9).fill(0);
       const inv02 = new Array(9).fill(0);
       const i01Diff = new Array(9).fill(0); // 과부족 = I_01 - S
-      const i02Diff = new Array(9).fill(0); // 과부족 = I_02 + I_01 - S
+      const i02Diff = new Array(9).fill(0); // 과부족 = (I_02 + I_01) - S
       const inv01WeekStatus = new Array(9).fill(null);
       const inv02WeekStatus = new Array(9).fill(null);
       const inv02ProdSchedule = [];
@@ -2214,17 +2215,21 @@
         inv01[w] = inv01[w - 1] - sales[w - 1];
       }
 
-      // 2) I_02 주차별 재고: 사용자 입력 데이터(entry.inv02Current) 기준 고정 (절대 자동 차감/변경하지 않음)
-      for (let w = 0; w < 9; w++) {
-        inv02[w] = entry.inv02Current;
+      // 2) I_02 주차별 재고: I_01 재고를 감안한 통합 기초재고 (현재 주차 = I_02 + I_01) 기준으로
+      //    I_01과 동일하게 과거 2주 역산(+S), 미래 6주 차감(-S) 산출
+      inv02[2] = entry.inv02Current + entry.inv01Current;
+      inv02[1] = inv02[2] + sales[1];
+      inv02[0] = inv02[1] + sales[0];
+      for (let w = 3; w < 9; w++) {
+        inv02[w] = inv02[w - 1] - sales[w - 1];
       }
 
       // 3) 주차별 과부족 산출
       //    - I_01 과부족 = I_01 - S
-      //    - I_02 과부족 = I_02 + I_01 - S (I_01 재고 감안, 뒤의 주차로 갈수록 S만큼 차감)
+      //    - I_02 과부족 = 통합재고(I_02 + I_01) - S (뒤의 주차로 갈수록 S만큼 차감)
       for (let w = 0; w < 9; w++) {
         const d01 = inv01[w] - sales[w];
-        const d02 = inv02[w] + inv01[w] - sales[w];
+        const d02 = inv02[w] - sales[w];
         i01Diff[w] = d01;
         i02Diff[w] = d02;
 
@@ -3204,26 +3209,26 @@
                       }).join('')}
                     </tr>
 
-                    <!-- Row 4: I_02 (BJ-AS 재고, 변경 금지 고정, 과부족 = I_02 + I_01 - S, 12주 LT) -->
+                    <!-- Row 4: I_02 (BJ-AS + ShipHero 통합재고 기준 주차별 차감, 과부족 = (I_02 + I_01) - S, 12주 LT) -->
                     <tr class="border-b-2 border-[var(--border)] hover:bg-[var(--secondary)]/30 transition-colors">
                       <td class="py-1.5 px-2.5 border-r border-[var(--border)] bg-amber-500/5">
                         <div class="flex items-center justify-between">
                           <span class="font-extrabold text-amber-600 dark:text-amber-400">I_02</span>
                           <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-purple-500/15 text-purple-600 dark:text-purple-300">12주 LT</span>
                         </div>
-                        <div class="text-[10px] text-[var(--muted-foreground)]">과부족 = I_02 + I_01 - S</div>
+                        <div class="text-[10px] text-[var(--muted-foreground)]">통합재고(I_02+I_01) - S</div>
                       </td>
                       ${PSI_WEEKS.map((wk, w) => {
                         const i02 = calc.inv02[w];
-                        const i01 = calc.inv01[w];
                         const sVal = calc.sales[w];
                         const d02 = calc.i02Diff[w];
                         const st02 = calc.inv02WeekStatus[w];
                         const tdBg = wk.phase === 'current' ? 'bg-emerald-500/10' : (wk.phase === 'past' ? 'bg-purple-500/5' : '');
+                        const numCls02 = d02 < 0 ? 'text-rose-600 dark:text-rose-400 font-extrabold' : 'text-[var(--foreground)] font-bold';
                         return `
                           <td class="py-1.5 px-1.5 text-center border-r border-[var(--border)] font-mono space-y-0.5 ${tdBg}"
-                              title="${wk.code} I_02(${i02}) + I_01(${i01}) - S(${sVal}) = 과부족 ${d02}">
-                            <div class="font-bold text-[var(--foreground)]">${i02.toLocaleString()}</div>
+                              title="${wk.code} 통합재고(I_02+I_01=${i02.toLocaleString()}) - S(${sVal.toLocaleString()}) = 과부족 ${d02.toLocaleString()}">
+                            <div class="${numCls02}">${i02.toLocaleString()}</div>
                             <div class="inline-block px-1.5 py-0.2 rounded border text-[9px] font-sans font-bold leading-tight ${st02.cls}">
                               ${st02.label}
                             </div>
