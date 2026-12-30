@@ -405,6 +405,25 @@
     let selectedStatus = 'ALL';
     let editMode = false;
 
+    // PSI 모델명 정규화 (01 삭제 대상 5종)
+    const PSI_MODEL_ALIAS_MAP = {
+      'CDO-999-WT01-US': 'CDO-999-WT-US',
+      'CCO-999-WT01-WW': 'CCO-999-WT-WW',
+      'CCO-999-YL01-WW': 'CCO-999-YL-WW',
+      'CCO-999-OR01-WW': 'CCO-999-OR-WW',
+      'CCO-999-SV01-WW': 'CCO-999-SV-WW'
+    };
+
+    function normalizePsiModelName(model) {
+      const m = String(model || '').trim();
+      return PSI_MODEL_ALIAS_MAP[m] || m;
+    }
+
+    function normalizeRawDataModels(rows) {
+      if (!Array.isArray(rows)) return [];
+      return rows.map(r => (r ? Object.assign({}, r, { model: normalizePsiModelName(r.model) }) : r));
+    }
+
     function showToast(title, msg, icon = '✅') {
       document.getElementById('toast-icon').textContent = icon;
       document.getElementById('toast-title').textContent = title;
@@ -472,7 +491,7 @@
           cardEl.classList.add('animate-shake');
           return;
         }
-        RAW_DATA = decrypted;
+        RAW_DATA = normalizeRawDataModels(decrypted);
         currentPassword = pw;
         errEl.classList.add('hidden');
         if (document.getElementById('remember-session').checked) {
@@ -564,7 +583,8 @@
       RAW_DATA.forEach(r => {
         if (r.image) {
           imgByModel[r.model] = r.image;
-          const normM = String(r.model || '').replace(/01-(KR|US|VN|EU|JP|CN)$/, '-$1');
+          imgByModel[normalizePsiModelName(r.model)] = r.image;
+          const normM = String(r.model || '').replace(/01-(KR|US|VN|EU|JP|CN|WW)$/, '-$1');
           imgByModel[normM] = r.image;
           if (r.no) imgByNo[String(r.no)] = r.image;
         }
@@ -588,7 +608,8 @@
         const buyer = String(row[4] || '').trim();
         const project = String(row[5] || '').replace(/\s+/g, ' ').trim();
         const item = String(row[6] || '').replace(/\s+/g, ' ').trim();
-        const model = String(row[7] || '').trim();
+        const rawModel = String(row[7] || '').trim();
+        const model = normalizePsiModelName(rawModel);
         let status = String(row[9] || '').trim();
         const prodDev = String(row[10] || '').replace(/\n+/g, ' / ').trim();
         const pkgDev = String(row[11] || '').replace(/\n+/g, ' / ').trim();
@@ -618,8 +639,8 @@
         if (w43Raw) groupMeta[gid].w43 = w43Raw;
 
         const noVal = parseInt(noRaw, 10) || (rowsOut.length + 1);
-        const normModel = model.replace(/01-(KR|US|VN|EU|JP|CN)$/, '-$1');
-        const img = imgByModel[model] || imgByModel[normModel] || (noVal <= 37 ? (imgByNo[String(noVal)] || '') : '');
+        const normModel = model.replace(/01-(KR|US|VN|EU|JP|CN|WW)$/, '-$1');
+        const img = imgByModel[model] || imgByModel[rawModel] || imgByModel[normModel] || (noVal <= 37 ? (imgByNo[String(noVal)] || '') : '');
 
         rowsOut.push({
           seq,
@@ -672,15 +693,18 @@
       RAW_DATA.forEach(r => {
         if (r.image) {
           imgMap[r.model] = r.image;
-          const normM = String(r.model || '').replace(/01-(KR|US|VN|EU|JP|CN)$/, '-$1');
+          imgMap[normalizePsiModelName(r.model)] = r.image;
+          const normM = String(r.model || '').replace(/01-(KR|US|VN|EU|JP|CN|WW)$/, '-$1');
           imgMap[normM] = r.image;
           if (r.no) imgByNo[String(r.no)] = r.image;
         }
       });
       result.rows.forEach(r => {
+        const origModel = String(r.model || '').trim();
+        r.model = normalizePsiModelName(origModel);
         if (!r.image) {
-          const normM = String(r.model || '').replace(/01-(KR|US|VN|EU|JP|CN)$/, '-$1');
-          r.image = imgMap[r.model] || imgMap[normM] || (r.no <= 37 ? (imgByNo[String(r.no)] || '') : '');
+          const normM = String(r.model || '').replace(/01-(KR|US|VN|EU|JP|CN|WW)$/, '-$1');
+          r.image = imgMap[r.model] || imgMap[origModel] || imgMap[normM] || (r.no <= 37 ? (imgByNo[String(r.no)] || '') : '');
         }
       });
       RAW_DATA = result.rows;
@@ -1909,6 +1933,8 @@
     const PSI_LT_INV02 = 12; // I_02 (BJ-AS) 리드타임: 12주 LT
     const PSI_STORAGE_KEY = 'diofit_psi_state_v4';
     const PSI_INV02_MANUAL_KEY = 'diofit_psi_inv02_manual_lock'; // 사용자 수기 I_02 전용 영구 저장소 (시스템 업데이트 절대 금지)
+    const PSI_INV02_SEED_VERSION_KEY = 'diofit_psi_inv02_seed_ver';
+    const PSI_INV02_SEED_VERSION = '2026-12-30-stock-1100-2100';
     const PSI_MONDAY_SYNC_KEY = 'diofit_psi_last_monday_sync';
     let psiScope = 'shiphero'; // 'shiphero' | 'all'
     let psiStatusFilter = 'ALL'; // 'ALL' | 'I01_SHORT' | 'I02_SHORT' | 'OPTIMAL'
@@ -1954,97 +1980,103 @@
     const PSI_WEEKS = buildDynamicPsiWeeks();
 
     // ShipHero 단품 5종 기준 데이터 (매주 월요일 GitHub Actions 및 shiphero_inventory.json 자동 동기화)
-    // - I_01: ShipHero 월요일 아침 재고 (On Hand: 499 / 379 / 210 / 223 / 293, Available: 328 / 332 / 185 / 192 / 207)
-    // - I_02: 사용자가 업데이트한 2,000개를 기본값으로 고정 관리 (절대 자동 변경하지 않음)
+    // - I_01: ShipHero 월요일 아침 재고 (Available 고정 기준)
+    // - I_02: Stock_1100_2100 시트 G열(가용) 기준 반영 (5,122 / 1,044 / 1,919 / 1,918 / 158) 후 수기 고정 관리
+    const STOCK_1100_2100_INV02_MAP = {
+      'CDO-999-WT-US': 5122,
+      'CCO-999-WT-WW': 1044,
+      'CCO-999-YL-WW': 1919,
+      'CCO-999-OR-WW': 1918,
+      'CCO-999-SV-WW': 158,
+      'CDO-999-WT-KR': 1350,
+      'CDO-999-WT01-KR': 1350,
+      'CDO-999-WT-EU': 785,
+      'CDO-999-WT01-EU': 785
+    };
     const SHIPHERO_SEED_MONDAY = '2026-12-28';
     const SHIPHERO_BASE_SEEDS = {
-      'CDO-999-WT01-US': {
+      'CDO-999-WT-US': {
         shipheroSku: 'CDO-999-WT-US',
         shipheroName: 'Objet Charger - US(110V)',
         inv01OnHand: 1679,
         inv01Available: 1488,
         inv01Current: 1488,
-        inv02Current: 2000, // 사용자 입력 데이터(2,000) 기준 고정 관리
+        inv02Current: 5122, // Stock_1100_2100 G열(가용) 기준
         sales: [530, 158, 344, 344, 344, 344, 344, 344, 344],
         production: ['', '', '', '', '', '', '', '', '']
       },
-      'CCO-999-WT01-WW': {
+      'CCO-999-WT-WW': {
         shipheroSku: 'CCO-999-WT-WW',
         shipheroName: 'Flower Objet (Daisy White)',
         inv01OnHand: 1061,
         inv01Available: 996,
         inv01Current: 996,
-        inv02Current: 2000,
+        inv02Current: 1044, // Stock_1100_2100 G열(가용) 기준
         sales: [219, 64, 142, 142, 142, 142, 142, 142, 142],
         production: ['', '', '', '', '', '', '', '', '']
       },
-      'CCO-999-YL01-WW': {
+      'CCO-999-YL-WW': {
         shipheroSku: 'CCO-999-YL-WW',
         shipheroName: 'Flower Objet (Sunflower Yellow)',
         inv01OnHand: 669,
         inv01Available: 647,
         inv01Current: 647,
-        inv02Current: 2000,
+        inv02Current: 1919, // Stock_1100_2100 G열(가용) 기준
         sales: [58, 12, 35, 35, 35, 35, 35, 35, 35],
         production: ['', '', '', '', '', '', '', '', '']
       },
-      'CCO-999-OR01-WW': {
+      'CCO-999-OR-WW': {
         shipheroSku: 'CCO-999-OR-WW',
         shipheroName: 'Flower Objet (Marigold Orange)',
         inv01OnHand: 690,
         inv01Available: 660,
         inv01Current: 660,
-        inv02Current: 2000,
+        inv02Current: 1918, // Stock_1100_2100 G열(가용) 기준
         sales: [54, 10, 32, 32, 32, 32, 32, 32, 32],
         production: ['', '', '', '', '', '', '', '', '']
       },
-      'CCO-999-SV01-WW': {
+      'CCO-999-SV-WW': {
         shipheroSku: 'CCO-999-SV-WW',
         shipheroName: 'Flower Objet (Chrome Silver)',
         inv01OnHand: 1268,
         inv01Available: 1192,
         inv01Current: 1192,
-        inv02Current: 2000,
+        inv02Current: 158, // Stock_1100_2100 G열(가용) 기준
         sales: [212, 73, 142, 142, 142, 142, 142, 142, 142],
         production: ['', '', '', '', '', '', '', '', '']
       }
     };
 
     // 사용자가 수기로 입력한 I_02 재고만 별도 영구 보관 (어떠한 자동 업데이트/초기화/버전변경에서도 절대 덮어쓰지 않음)
+    // 단, Stock_1100_2100 기준 시드 버전이 갱신된 최초 1회는 새 시드 값을 반영
     function loadLockedInv02Map() {
       try {
+        const savedVer = localStorage.getItem(PSI_INV02_SEED_VERSION_KEY);
         const lockedRaw = localStorage.getItem(PSI_INV02_MANUAL_KEY);
-        if (lockedRaw) {
+        if (lockedRaw && savedVer === PSI_INV02_SEED_VERSION) {
           return JSON.parse(lockedRaw);
         }
-        // 최초 1회: 이전 스토리지(v4 -> v3 -> v2 -> v1)에서 사용자가 직접 입력했던 inv02Current 값을 복원
-        const oldSeeds = new Set([850, 150, 240, 180, 90, 300, 260, 520, 480]);
-        const recovered = {};
-        ['diofit_psi_state_v4', 'diofit_psi_state_v3', 'diofit_psi_state_v2', 'diofit_psi_state_v1'].forEach(k => {
-          try {
-            const raw = localStorage.getItem(k);
-            if (!raw) return;
-            const obj = JSON.parse(raw);
-            Object.entries(obj || {}).forEach(([sku, val]) => {
-              if (val && val.inv02Current !== undefined && recovered[sku] === undefined) {
-                const num = Number(val.inv02Current);
-                if (!oldSeeds.has(num)) {
-                  recovered[sku] = num;
-                }
-              }
-            });
-          } catch (_) {}
+        const merged = lockedRaw ? (JSON.parse(lockedRaw) || {}) : {};
+        // 구 모델명(01 포함) 키 정리
+        Object.keys(PSI_MODEL_ALIAS_MAP).forEach(oldKey => {
+          delete merged[oldKey];
         });
-        // 사용자가 업데이트해둔 2000 기준값 보장 (이미 수기 입력한 값이 있으면 그 값 유지)
-        Object.keys(SHIPHERO_BASE_SEEDS).forEach(sku => {
-          if (recovered[sku] === undefined) {
-            recovered[sku] = 2000;
-          }
+        // Stock_1100_2100 G열 기준 재고 반영
+        Object.entries(STOCK_1100_2100_INV02_MAP).forEach(([sku, qty]) => {
+          merged[sku] = qty;
         });
-        localStorage.setItem(PSI_INV02_MANUAL_KEY, JSON.stringify(recovered));
-        return recovered;
+        Object.entries(SHIPHERO_BASE_SEEDS).forEach(([sku, seed]) => {
+          merged[sku] = seed.inv02Current;
+        });
+        localStorage.setItem(PSI_INV02_MANUAL_KEY, JSON.stringify(merged));
+        localStorage.setItem(PSI_INV02_SEED_VERSION_KEY, PSI_INV02_SEED_VERSION);
+        return merged;
       } catch (_) {}
-      return {};
+      const fallback = Object.assign({}, STOCK_1100_2100_INV02_MAP);
+      Object.entries(SHIPHERO_BASE_SEEDS).forEach(([sku, seed]) => {
+        fallback[sku] = seed.inv02Current;
+      });
+      return fallback;
     }
 
     let psiLockedInv02Map = loadLockedInv02Map();
@@ -2057,14 +2089,32 @@
       } catch (_) {}
     }
 
+    function migratePsiStateAliases(state) {
+      if (!state || typeof state !== 'object') return {};
+      let changed = false;
+      Object.entries(PSI_MODEL_ALIAS_MAP).forEach(([oldKey, newKey]) => {
+        if (state[oldKey]) {
+          if (!state[newKey]) {
+            state[newKey] = Object.assign({}, state[oldKey]);
+          }
+          delete state[oldKey];
+          changed = true;
+        }
+      });
+      if (changed) {
+        try { localStorage.setItem(PSI_STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+      return state;
+    }
+
     function loadPsiUserState() {
       try {
         const rawV4 = localStorage.getItem(PSI_STORAGE_KEY);
-        if (rawV4) return JSON.parse(rawV4);
+        if (rawV4) return migratePsiStateAliases(JSON.parse(rawV4));
         for (const k of ['diofit_psi_state_v3', 'diofit_psi_state_v2', 'diofit_psi_state_v1']) {
           const rawPrev = localStorage.getItem(k);
           if (rawPrev) {
-            const parsed = JSON.parse(rawPrev);
+            const parsed = migratePsiStateAliases(JSON.parse(rawPrev));
             localStorage.setItem(PSI_STORAGE_KEY, JSON.stringify(parsed));
             return parsed;
           }
@@ -2082,14 +2132,14 @@
     let psiUserState = loadPsiUserState();
 
     function getPsiEntryForModel(row) {
-      const modelKey = row.model;
+      const modelKey = normalizePsiModelName(row.model);
       const seed = SHIPHERO_BASE_SEEDS[modelKey] || {
         shipheroSku: modelKey,
         shipheroName: `${row.project} (${row.item})`,
         inv01OnHand: row.status === '판매' ? 180 : 0,
         inv01Available: row.status === '판매' ? 180 : 0,
         inv01Current: row.status === '판매' ? 180 : 0,
-        inv02Current: 2000,
+        inv02Current: STOCK_1100_2100_INV02_MAP[modelKey] !== undefined ? STOCK_1100_2100_INV02_MAP[modelKey] : 2000,
         sales: row.status === '판매' ? [20, 22, 25, 25, 25, 25, 25, 25, 25] : [0, 0, 0, 0, 0, 0, 0, 0, 0],
         production: ['', '', '', '', '', '', '', '', '']
       };
@@ -2408,8 +2458,8 @@
         const mon = getCurrentMondayDate();
         const monKey = `${mon.getFullYear()}-${String(mon.getMonth() + 1).padStart(2, '0')}-${String(mon.getDate()).padStart(2, '0')}`;
         const lastMon = localStorage.getItem(PSI_MONDAY_SYNC_KEY);
-        const cdoState = psiUserState['CDO-999-WT01-US'];
-        const cdoSeed = SHIPHERO_BASE_SEEDS['CDO-999-WT01-US'];
+        const cdoState = psiUserState['CDO-999-WT-US'];
+        const cdoSeed = SHIPHERO_BASE_SEEDS['CDO-999-WT-US'];
         const seedChanged = !cdoState ||
           cdoState.inv01Available !== cdoSeed.inv01Available ||
           cdoState.inv01Current !== cdoSeed.inv01Available ||
@@ -2525,8 +2575,8 @@
       psiInv01Basis = 'available';
       Object.keys(SHIPHERO_BASE_SEEDS).forEach(modelKey => {
         const seed = SHIPHERO_BASE_SEEDS[modelKey];
-        const preservedInv02 = (psiUserState[modelKey] && psiUserState[modelKey].inv02Current !== undefined)
-          ? psiUserState[modelKey].inv02Current
+        const preservedInv02 = psiLockedInv02Map[modelKey] !== undefined
+          ? Number(psiLockedInv02Map[modelKey])
           : seed.inv02Current;
         psiUserState[modelKey] = {
           inv01OnHand: seed.inv01OnHand,
@@ -2694,7 +2744,8 @@
           const snap = await jsonRes.json();
           if (snap && snap.items) {
             let updatedCount = 0;
-            Object.entries(snap.items).forEach(([dashModel, itemData]) => {
+            Object.entries(snap.items).forEach(([rawModel, itemData]) => {
+              const dashModel = normalizePsiModelName(rawModel);
               const onHand = Number(itemData.inv01OnHand);
               const avail = Number(itemData.inv01Available);
               const snapSales = Array.isArray(itemData.sales) && itemData.sales.length === 9
@@ -2710,7 +2761,7 @@
                   }
                 }
                 if (!psiUserState[dashModel]) {
-                  const seed = SHIPHERO_BASE_SEEDS[dashModel] || { sales: [0,0,0,0,0,0,0,0,0], production: ['','','','','','','','',''], inv02Current: 2000 };
+                  const seed = SHIPHERO_BASE_SEEDS[dashModel] || { sales: [0,0,0,0,0,0,0,0,0], production: ['','','','','','','','',''], inv02Current: STOCK_1100_2100_INV02_MAP[dashModel] || 0 };
                   psiUserState[dashModel] = {
                     inv01OnHand: onHand,
                     inv01Available: avail,
@@ -3187,7 +3238,7 @@
     // Recharts (React 18) 시각화 렌더링 엔진 (프로젝트 현황판 & PSI 대시보드)
     // =========================================================================
     let rechartsRoots = {};
-    let psiSelectedChartSku = 'ALL'; // 'ALL' | 'CDO-999-WT01-US' | ...
+    let psiSelectedChartSku = 'ALL'; // 'ALL' | 'CDO-999-WT-US' | ...
 
     function getOrCreateReactRoot(domId) {
       const el = document.getElementById(domId);
@@ -3503,7 +3554,7 @@
         if (savedPw) {
           const decrypted = deriveKeyAndDecrypt(savedPw);
           if (decrypted) {
-            RAW_DATA = decrypted;
+            RAW_DATA = normalizeRawDataModels(decrypted);
             currentPassword = savedPw;
             document.getElementById('lock-screen').classList.add('hidden');
             document.getElementById('dashboard-root').classList.remove('hidden');

@@ -15,19 +15,19 @@ import sys
 import urllib.request
 
 SKU_MAP = {
-    "CDO-999-WT-US": "CDO-999-WT01-US",
-    "CCO-999-WT-WW": "CCO-999-WT01-WW",
-    "CCO-999-YL-WW": "CCO-999-YL01-WW",
-    "CCO-999-OR-WW": "CCO-999-OR01-WW",
-    "CCO-999-SV-WW": "CCO-999-SV01-WW",
+    "CDO-999-WT-US": "CDO-999-WT-US",
+    "CCO-999-WT-WW": "CCO-999-WT-WW",
+    "CCO-999-YL-WW": "CCO-999-YL-WW",
+    "CCO-999-OR-WW": "CCO-999-OR-WW",
+    "CCO-999-SV-WW": "CCO-999-SV-WW",
 }
 
 MODEL_ORDER = [
-    "CDO-999-WT01-US",
-    "CCO-999-WT01-WW",
-    "CCO-999-YL01-WW",
-    "CCO-999-OR01-WW",
-    "CCO-999-SV01-WW",
+    "CDO-999-WT-US",
+    "CCO-999-WT-WW",
+    "CCO-999-YL-WW",
+    "CCO-999-OR-WW",
+    "CCO-999-SV-WW",
 ]
 
 
