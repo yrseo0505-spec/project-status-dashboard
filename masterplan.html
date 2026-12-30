@@ -21,6 +21,7 @@
       --foreground: #111827;
       --card: #ffffff;
       --border: #e5e7eb;
+      --mp-strong-line: #9ca3af;
       --muted-foreground: #6b7280;
       --primary: #0070f3;
       --primary-foreground: #ffffff;
@@ -35,6 +36,7 @@
       --foreground: #f3f4f6;
       --card: #16181f;
       --border: #262933;
+      --mp-strong-line: #4b5563;
       --muted-foreground: #9ca3af;
       --primary: #0a84ff;
       --primary-foreground: #ffffff;
@@ -72,7 +74,7 @@
       position: sticky;
       top: 28px;
       z-index: 30;
-      box-shadow: 0 2px 0 0 #0070f3;
+      box-shadow: 0 2px 0 0 var(--mp-strong-line);
     }
     .mp-sticky-left-1 {
       position: sticky;
@@ -100,7 +102,7 @@
       max-width: 245px;
       z-index: 20;
       background-color: var(--card);
-      box-shadow: 2px 0 0 0 #0070f3;
+      box-shadow: 2px 0 0 0 var(--mp-strong-line);
     }
     .mp-sticky-left-merged {
       position: sticky;
@@ -110,7 +112,7 @@
       max-width: 333px;
       z-index: 20;
       background-color: var(--card);
-      box-shadow: 2px 0 0 0 #0070f3;
+      box-shadow: 2px 0 0 0 var(--mp-strong-line);
     }
     .mp-sticky-corner {
       z-index: 45 !important;
@@ -119,13 +121,13 @@
     .mp-sticky-corner-2 {
       z-index: 45 !important;
       background-color: var(--card);
-      box-shadow: 2px 2px 0 0 #0070f3;
+      box-shadow: 0 2px 0 0 var(--mp-strong-line);
+    }
+    .mp-sticky-left-3.mp-sticky-corner-2 {
+      box-shadow: 2px 0 0 0 var(--mp-strong-line), 0 2px 0 0 var(--mp-strong-line), 2px 2px 0 0 var(--mp-strong-line);
     }
     .mp-thick-border-bottom {
-      border-bottom: 2px solid #111827 !important;
-    }
-    .dark .mp-thick-border-bottom {
-      border-bottom: 2px solid #374151 !important;
+      border-bottom: 2px solid var(--mp-strong-line) !important;
     }
     .font-mono {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
