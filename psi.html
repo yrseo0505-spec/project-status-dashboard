@@ -17,75 +17,61 @@
   <script crossorigin src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
   <style>
     :root {
-      --background: #eef5ff;
-      --foreground: #0a192f;
+      --background: #f5f6f8;
+      --foreground: #111827;
       --card: #ffffff;
-      --border: #c7ddff;
-      --muted-foreground: #3b5998;
-      --primary: #1d4ed8;
+      --border: #e5e7eb;
+      --muted-foreground: #6b7280;
+      --primary: #0070f3;
       --primary-foreground: #ffffff;
-      --secondary: #e0edff;
-      --secondary-foreground: #0f2952;
-      --chart-grid: #d4e5ff;
-      --chart-tooltip-bg: rgba(255, 255, 255, 0.97);
+      --secondary: #f3f4f6;
+      --secondary-foreground: #374151;
+      --chart-grid: #f0f1f4;
+      --chart-tooltip-bg: rgba(255, 255, 255, 0.98);
+      --orna-orange: #ff4d2a;
     }
     html.dark {
-      --background: #050d1f;
-      --foreground: #f0f7ff;
-      --card: #0b1936;
-      --border: #1b356b;
-      --muted-foreground: #8ab4f8;
-      --primary: #2563eb;
+      --background: #0d0e12;
+      --foreground: #f3f4f6;
+      --card: #16181f;
+      --border: #262933;
+      --muted-foreground: #9ca3af;
+      --primary: #0a84ff;
       --primary-foreground: #ffffff;
-      --secondary: #122854;
-      --secondary-foreground: #e8f1ff;
-      --chart-grid: #173060;
-      --chart-tooltip-bg: rgba(11, 25, 54, 0.97);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not(.light) {
-        --background: #050d1f;
-        --foreground: #f0f7ff;
-        --card: #0b1936;
-        --border: #1b356b;
-        --muted-foreground: #8ab4f8;
-        --primary: #2563eb;
-        --primary-foreground: #ffffff;
-        --secondary: #122854;
-        --secondary-foreground: #e8f1ff;
-        --chart-grid: #173060;
-        --chart-tooltip-bg: rgba(11, 25, 54, 0.97);
-      }
+      --secondary: #1e2029;
+      --secondary-foreground: #d1d5db;
+      --chart-grid: #232630;
+      --chart-tooltip-bg: rgba(22, 24, 31, 0.98);
+      --orna-orange: #ff5c38;
     }
     * { box-sizing: border-box; }
     body {
       font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.14) 0px, transparent 48%),
-        radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.14) 0px, transparent 48%),
-        radial-gradient(at 50% 100%, rgba(37, 99, 235, 0.10) 0px, transparent 55%);
-      background-attachment: fixed;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-feature-settings: "tnum" 1;
     }
-    header {
-      border-top: 3px solid #2563eb !important;
-      background: linear-gradient(135deg, var(--card) 0%, var(--secondary) 100%);
+    .orna-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .font-mono {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
     }
     .glass-card {
       background: var(--card);
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
     .recharts-default-tooltip {
       border-radius: 12px !important;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2) !important;
+      box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.12) !important;
       backdrop-filter: blur(8px);
     }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 9999px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.5); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.35); border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.55); }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -95,14 +81,14 @@
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
     }
-    .animate-fade { animation: fadeIn 0.22s ease-out forwards; }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
     .animate-shake { animation: shake 0.25s ease-in-out 2; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6 select-none">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 select-none">
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-2xl flex items-start gap-3 animate-fade">
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-xl flex items-start gap-3 animate-fade">
     <div id="toast-icon" class="text-lg">✅</div>
     <div class="flex-1 min-w-0">
       <div id="toast-title" class="text-xs font-bold text-[var(--foreground)]">동기화 완료</div>
@@ -111,128 +97,183 @@
     <button onclick="hideToast()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
   </div>
 
-  <!-- Security Lock Screen -->
-  <div id="lock-screen" class="fixed inset-0 z-50 bg-[var(--background)] flex items-center justify-center p-4">
-    <div id="lock-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-7 max-w-md w-full shadow-xl space-y-6 animate-fade">
-      <div class="flex flex-col items-center text-center space-y-2">
-        <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-1">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+  <!-- Security Lock Screen (orna Analytics Style) -->
+  <div id="lock-screen" class="fixed inset-0 z-50 bg-[var(--background)] flex flex-col">
+    <div class="w-full bg-black text-white h-[52px] px-5 flex items-center justify-between border-b border-neutral-800 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-[#FF4D2A] flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="16.4" cy="7.6" r="2.2" fill="#FF4D2A"/>
           </svg>
-        </div>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-          암호화 보호 문서 (AES/SHA-256)
         </span>
-        <h1 class="text-xl font-bold text-[var(--foreground)]">PSI 수급·재고 대시보드 보안 인증</h1>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          이 페이지는 사내 보안 데이터 보호를 위해 암호화되어 있습니다.<br/>열람 및 동기화 권한 확인을 위해 암호를 입력해 주세요.
-        </p>
+        <span class="text-[19px] font-black tracking-tight leading-none">orna</span>
+        <span class="text-xs font-medium text-neutral-400 leading-none pt-0.5">PSI Analytics</span>
       </div>
+      <span class="px-2.5 py-1 rounded-lg bg-[#1A1B1E] border border-[#2C2D33] text-[11px] text-neutral-300">🔒 보안 인증 필요</span>
+    </div>
 
-      <form onsubmit="handleUnlock(event)" class="space-y-4">
-        <div class="space-y-1.5">
-          <label for="pw-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">접속 암호 (Password)</label>
-          <div class="relative">
-            <input
-              type="password"
-              id="pw-input"
-              placeholder="암호를 입력하세요"
-              autocomplete="off"
-              autofocus
-              class="w-full px-4 py-2.5 pr-10 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:outline-none focus:border-blue-500 transition-colors"
-            />
-            <button type="button" onclick="togglePwVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="암호 표시/숨기기">
-              👁️
-            </button>
+    <div class="flex-1 flex items-center justify-center p-4">
+      <div id="lock-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-7 max-w-md w-full shadow-sm space-y-6 animate-fade">
+        <div class="flex flex-col items-center text-center space-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-[#FF4D2A]/10 border border-[#FF4D2A]/25 flex items-center justify-center text-[#FF4D2A] mb-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
           </div>
-          <p id="pw-error" class="text-xs text-rose-500 font-semibold hidden pt-1">❌ 암호가 일치하지 않습니다. 다시 확인해 주세요.</p>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EFF6FF] text-[#1D4ED8] dark:bg-blue-500/15 dark:text-blue-300">
+            암호화 보호 문서 (AES/SHA-256)
+          </span>
+          <h1 class="text-xl font-extrabold tracking-tight text-[var(--foreground)]">PSI 수급·재고 대시보드</h1>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            사내 보안 데이터 보호를 위해 암호화되어 있습니다.<br/>열람 및 동기화를 위해 접속 암호를 입력해 주세요.
+          </p>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-          <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="checkbox" id="remember-session" checked class="rounded" />
-            <span>현재 브라우저 탭이 열려있는 동안 잠금 해제 유지</span>
-          </label>
+        <form onsubmit="handleUnlock(event)" class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="pw-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">접속 암호 (Password)</label>
+            <div class="relative">
+              <input
+                type="password"
+                id="pw-input"
+                placeholder="암호를 입력하세요"
+                autocomplete="off"
+                autofocus
+                class="w-full px-4 py-2.5 pr-10 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:outline-none focus:border-[#0070F3] transition-colors"
+              />
+              <button type="button" onclick="togglePwVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="암호 표시/숨기기">
+                👁️
+              </button>
+            </div>
+            <p id="pw-error" class="text-xs text-rose-600 font-semibold hidden pt-1">❌ 암호가 일치하지 않습니다. 다시 확인해 주세요.</p>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="remember-session" checked class="rounded accent-[#0070F3]" />
+              <span>현재 브라우저 탭이 열려있는 동안 잠금 해제 유지</span>
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            id="unlock-btn"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#0070F3] hover:bg-[#0060D1] text-white font-semibold text-sm shadow-xs transition-colors flex items-center justify-center gap-2"
+          >
+            <span>잠금 해제 및 대시보드 열기</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-[var(--border)] text-center text-[11px] text-[var(--muted-foreground)]">
+          🔒 암호 미입력 시 프로젝트 데이터 및 제품 이미지가 복호화되지 않습니다.
         </div>
-
-        <button
-          type="submit"
-          id="unlock-btn"
-          class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
-        >
-          <span>잠금 해제 및 대시보드 열기</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-      </form>
-
-      <div class="pt-3 border-t border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
-        🔒 암호 미입력 시 프로젝트 데이터 및 제품 이미지가 복호화되지 않습니다.
       </div>
     </div>
   </div>
 
   <!-- Dashboard Content (Hidden until unlocked) -->
-  <div id="dashboard-root" class="max-w-[1600px] mx-auto space-y-5 hidden">
-    
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            ShipHero (US 3PL) × BJ-AS (KR) 주간 수급 관리
-          </span>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/25">
-            🔓 보안 인증됨
-          </span>
-          <span id="psi-sync-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">매주 월요일 I_01 업데이트</span>
-        </div>
-        <h1 class="text-2xl font-bold tracking-tight text-[var(--foreground)]">📦 PSI 주간 수급·재고 대시보드 <span class="text-base font-normal text-[var(--muted-foreground)] ml-1">Production · Sales · Inventory (과거 2주 + 현재 + 미래 6주)</span></h1>
-      </div>
+  <div id="dashboard-root" class="min-h-screen flex flex-col hidden">
 
-      <!-- Page Navigation & Actions -->
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Top Menu Navigation between Master Plan and PSI Page -->
-        <div class="inline-flex rounded-xl bg-[var(--background)] p-1 border border-[var(--border)]">
-          <a href="masterplan.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            🗓️ Master Plan
+    <!-- 1. Top Black Navigation Bar (orna Analytics Style) -->
+    <nav class="sticky top-0 z-40 w-full bg-black text-white border-b border-neutral-800">
+      <div class="max-w-[1680px] mx-auto px-4 md:px-6 h-[52px] flex items-center justify-between gap-3">
+        <!-- Left: Brand + Sync Status Pill -->
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="psi.html" class="flex items-center gap-2 shrink-0">
+            <span class="w-7 h-7 rounded-lg bg-[#FF4D2A] flex items-center justify-center shadow-xs">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="3.2"/>
+                <circle cx="16.4" cy="7.6" r="2.2" fill="#FF4D2A"/>
+              </svg>
+            </span>
+            <span class="text-[19px] font-black tracking-tight text-white leading-none">orna</span>
+            <span class="text-xs font-medium text-neutral-400 leading-none pt-0.5 hidden sm:inline">PSI Analytics</span>
           </a>
-          <a href="psi.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm">
-            📦 PSI 수급·재고 (ShipHero)
-          </a>
+
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1B1E] border border-[#2C2D33] text-[11px] text-neutral-200 truncate">
+            <svg class="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+            <span id="psi-sync-badge" class="truncate">매주 월요일 I_01(Available) 자동 동기화</span>
+          </div>
         </div>
 
-        <div class="inline-flex rounded-xl bg-[var(--background)] p-1 border border-[var(--border)] text-xs">
-          <button type="button" id="psi-scope-shiphero" onclick="setPsiScope('shiphero')" class="px-2.5 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-all">
-            ShipHero 단품 5종
+        <!-- Right: Dark Pill Action Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="syncShipHeroLive()" id="psi-sync-btn" class="px-3 py-1.5 rounded-lg bg-[#1A1B1E] hover:bg-[#272930] border border-[#2C2D33] text-white text-xs font-medium flex items-center gap-1.5 transition-colors" title="ShipHero에서 I_01 월요일 재고만 업데이트합니다 (I_02 수기 재고 유지)">
+            <svg id="psi-sync-icon" class="w-3.5 h-3.5 text-neutral-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>동기화</span>
           </button>
-          <button type="button" id="psi-scope-all" onclick="setPsiScope('all')" class="px-2.5 py-1 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all">
-            전체 판매 SKU
+
+          <button type="button" onclick="toggleThemeMode()" id="theme-toggle-btn" class="px-2.5 py-1.5 rounded-lg bg-[#1A1B1E] hover:bg-[#272930] border border-[#2C2D33] text-neutral-200 text-xs font-medium flex items-center gap-1 transition-colors" title="다크/라이트 테마 전환">
+            🌙 다크
+          </button>
+
+          <button onclick="lockDashboard()" class="px-2.5 py-1.5 rounded-lg bg-[#1A1B1E] hover:bg-rose-950/70 border border-[#2C2D33] hover:border-rose-500/40 text-neutral-200 hover:text-rose-300 text-xs font-medium flex items-center gap-1 transition-colors" title="화면 즉시 잠금">
+            🔒 잠금
           </button>
         </div>
-
-        <button type="button" onclick="syncShipHeroLive()" id="psi-sync-btn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all" title="ShipHero에서 I_01 월요일 재고만 업데이트합니다 (I_02 수기 재고는 변경 금지)">
-          <svg id="psi-sync-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          <span>I_01 ShipHero 동기화</span>
-        </button>
-
-        <button type="button" onclick="resetPsiOverrides()" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors" title="P(생산요청) 초기화 (I_02 수기 재고는 유지)">
-          P/S 초기화
-        </button>
-
-        <button type="button" onclick="toggleThemeMode()" id="theme-toggle-btn" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold flex items-center gap-1.5 transition-colors" title="다크/라이트 테마 전환">
-          🌙 다크
-        </button>
-
-        <button onclick="lockDashboard()" class="px-3 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold flex items-center gap-1.5 transition-colors" title="화면 즉시 잠금">
-          🔒 잠금
-        </button>
       </div>
-    </header>
+    </nav>
 
-    <!-- PSI Dedicated Main Section -->
-    <section id="psi-section" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 shadow-sm space-y-4 animate-fade">
-      <div id="psi-body" class="space-y-4"></div>
-    </section>
+    <!-- 2. Sub-Navigation Category Strip (orna Analytics Style) -->
+    <div class="w-full bg-[var(--card)] border-b border-[var(--border)]">
+      <div class="max-w-[1680px] mx-auto px-4 md:px-6 py-2.5 flex flex-wrap items-stretch gap-3">
+        <!-- Category Card 1: 대시보드 / 수급 분석 -->
+        <div class="border border-[var(--border)] rounded-2xl px-3.5 py-2 bg-[var(--card)] flex flex-col gap-1.5">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <span>📊</span>
+            <span>대시보드 / 메뉴</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-[#0070F3] mr-0.5">• 페이지</span>
+              <a href="masterplan.html" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all">
+                Master Plan
+              </a>
+              <a href="psi.html" class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all">
+                PSI 수급·재고
+              </a>
+            </div>
+            <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-[var(--muted-foreground)] mr-0.5">• 조회 범위</span>
+              <button type="button" id="psi-scope-shiphero" onclick="setPsiScope('shiphero')" class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all">
+                ShipHero 단품 5종
+              </button>
+              <button type="button" id="psi-scope-all" onclick="setPsiScope('all')" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all">
+                전체 판매 SKU
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Card 2: 운영 / 관리 -->
+        <div class="border border-[var(--border)] rounded-2xl px-3.5 py-2 bg-[var(--card)] flex flex-col gap-1.5">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <span>⚙️</span>
+            <span>운영 / 관리</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-[var(--muted-foreground)] mr-0.5">• 물류·재고</span>
+              <button type="button" onclick="syncShipHeroLive()" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all">
+                I_01 ShipHero 재고 동기화
+              </button>
+              <button type="button" onclick="resetPsiOverrides()" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all" title="P(생산요청) 초기화 (I_02 수기 재고 유지)">
+                P/S 초기화
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Main Content Canvas -->
+    <main class="flex-1 w-full max-w-[1680px] mx-auto px-4 md:px-6 py-5 space-y-5">
+      <section id="psi-section" class="animate-fade">
+        <div id="psi-body" class="space-y-5"></div>
+      </section>
+    </main>
 
   </div>
 
@@ -2494,14 +2535,11 @@
       psiScope = scope;
       const shBtn = document.getElementById('psi-scope-shiphero');
       const allBtn = document.getElementById('psi-scope-all');
+      const activeCls = 'px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all';
+      const inactiveCls = 'px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all';
       if (shBtn && allBtn) {
-        if (scope === 'shiphero') {
-          shBtn.className = 'px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-all';
-          allBtn.className = 'px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all';
-        } else {
-          allBtn.className = 'px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-all';
-          shBtn.className = 'px-2.5 py-1 rounded-md font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all';
-        }
+        shBtn.className = scope === 'shiphero' ? activeCls : inactiveCls;
+        allBtn.className = scope === 'all' ? activeCls : inactiveCls;
       }
       renderPsiDashboard();
       if (currentView === 'psi') render();
@@ -2865,237 +2903,228 @@
         return true;
       });
 
+      const currWeekRange = `${PSI_WEEKS[0]?.code || '51w'} ~ ${PSI_WEEKS[8]?.code || '6w'}`;
+      const currW = PSI_WEEKS[2]?.code || '53w';
+
       return `
-        <!-- 1. 상단 PSI 핵심 요약 KPI 카드 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div onclick="setPsiStatusFilter('ALL')" class="cursor-pointer p-3 rounded-xl border transition-all ${psiStatusFilter === 'ALL' ? 'border-blue-500 bg-blue-500/10' : 'border-[var(--border)] bg-[var(--background)] hover:border-blue-500/40'}">
-            <div class="flex items-center justify-between text-[11px] text-[var(--muted-foreground)] font-semibold">
-              <span>관리 단품 SKU</span>
-              <span class="px-1.5 py-0.2 rounded bg-blue-500/15 text-blue-500 font-mono">과거2주+현재+미래6주</span>
-            </div>
-            <div class="mt-1 flex items-baseline gap-1.5">
-              <span class="text-xl font-extrabold text-[var(--foreground)]">${counts.ALL}</span>
-              <span class="text-[11px] text-[var(--muted-foreground)]">개 단품</span>
-            </div>
-            <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">최근 3주 평균 판매합계 <b class="text-[var(--foreground)]">${sumWeeklySales.toLocaleString()}</b>개/주</div>
-          </div>
-
-          <div onclick="setPsiStatusFilter('I01_SHORT')" class="cursor-pointer p-3 rounded-xl border transition-all ${psiStatusFilter === 'I01_SHORT' ? 'border-amber-500 bg-amber-500/10' : 'border-[var(--border)] bg-[var(--background)] hover:border-amber-500/40'}">
-            <div class="flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400 font-bold">
-              <span>🟠 I_01 과부족 (I_01 - S)</span>
-              <span class="font-mono">3주 LT</span>
-            </div>
-            <div class="mt-1 flex items-baseline gap-1.5">
-              <span class="text-xl font-extrabold text-amber-600 dark:text-amber-400">${counts.I01_SHORT}</span>
-              <span class="text-[11px] text-[var(--muted-foreground)]">SKU 부족예상</span>
-            </div>
-            <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">I_01 월요일 재고 총 <b class="text-[var(--foreground)]">${sumInv01.toLocaleString()}</b>개</div>
-          </div>
-
-          <div onclick="setPsiStatusFilter('I02_SHORT')" class="cursor-pointer p-3 rounded-xl border transition-all ${psiStatusFilter === 'I02_SHORT' ? 'border-purple-500 bg-purple-500/10' : 'border-[var(--border)] bg-[var(--background)] hover:border-purple-500/40'}">
-            <div class="flex items-center justify-between text-[11px] text-purple-600 dark:text-purple-400 font-bold">
-              <span>🟣 I_02 과부족 (I_02 + I_01 - S)</span>
-              <span class="font-mono">12주 LT</span>
-            </div>
-            <div class="mt-1 flex items-baseline gap-1.5">
-              <span class="text-xl font-extrabold text-purple-600 dark:text-purple-400">${counts.I02_SHORT}</span>
-              <span class="text-[11px] text-[var(--muted-foreground)]">SKU 발주검토</span>
-            </div>
-            <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">I_02 수기 재고 총 <b class="text-[var(--foreground)]">${sumInv02.toLocaleString()}</b>개 (고정)</div>
-          </div>
-
-          <div onclick="setPsiStatusFilter('OPTIMAL')" class="cursor-pointer p-3 rounded-xl border transition-all ${psiStatusFilter === 'OPTIMAL' ? 'border-emerald-500 bg-emerald-500/10' : 'border-[var(--border)] bg-[var(--background)] hover:border-emerald-500/40'}">
-            <div class="flex items-center justify-between text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">
-              <span>🟢 전 구간 과부족 양호</span>
-              <span class="font-mono">안정</span>
-            </div>
-            <div class="mt-1 flex items-baseline gap-1.5">
-              <span class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400">${counts.OPTIMAL}</span>
-              <span class="text-[11px] text-[var(--muted-foreground)]">SKU</span>
-            </div>
-            <div class="mt-1 text-[11px] text-[var(--muted-foreground)]">9주간 과부족(+) 유지</div>
-          </div>
-        </div>
-
-        <!-- 2. Recharts 기반 PSI 주간 수급 추이 & 예상 소진 주차수(WOS) 시각화 패널 -->
-        <div class="p-4 rounded-2xl bg-[var(--background)]/70 border border-[var(--border)] space-y-3">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-xs font-bold font-mono">Recharts Analytics</span>
-              <h3 class="text-xs font-extrabold text-[var(--foreground)]">📈 주간 판매(S) · I_01 재고 · 과부족 추이 &amp; SKU별 예상 소진 주차수 (최근 3주 평균 기준)</h3>
-            </div>
-            <div class="flex flex-wrap items-center gap-1">
-              <button type="button" onclick="selectPsiChartSku('ALL')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${psiSelectedChartSku === 'ALL' ? 'bg-blue-600 text-white shadow-sm' : 'bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]'}">
-                전체 합산 (${entriesWithCalc.length}종)
-              </button>
-              ${entriesWithCalc.map(({ entry }) => {
-                const isSel = psiSelectedChartSku === entry.model;
-                const shortLabel = entry.shipheroSku.replace('CDO-999-', 'CDO-').replace('CCO-999-', 'CCO-');
-                return `
-                  <button type="button" onclick="selectPsiChartSku('${escapeHtml(entry.model)}')" class="px-2 py-1 rounded-lg text-[11px] font-mono font-bold transition-all ${isSel ? 'bg-blue-600 text-white shadow-sm' : 'bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]'}">
-                    ${escapeHtml(shortLabel)}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
-            <div class="xl:col-span-7 p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[var(--foreground)]">📊 9주간 (${PSI_WEEKS[0]?.code || '46w'}~${PSI_WEEKS[8]?.code || '1w'}) 주간 판매량(S) · I_01 재고 · 과부족(I_01-S) 추이 ${psiSelectedChartSku === 'ALL' ? '(전체 합산)' : `[${escapeHtml(psiSelectedChartSku)}]`}</span>
-                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">Recharts ComposedChart</span>
-              </div>
-              <div id="recharts-psi-weekly-trend" class="w-full h-[255px]"></div>
-            </div>
-
-            <div class="xl:col-span-5 p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-1">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[var(--foreground)]">⏱️ 최근 3주 평균 판매량 대비 I_01 · I_02 예상 소진 주차수 (WOS)</span>
-                <span class="text-[10px] font-mono text-[var(--muted-foreground)]">막대 클릭 시 SKU 필터</span>
-              </div>
-              <div id="recharts-psi-wos-bar" class="w-full h-[255px]"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. 첨부 이미지 기준 과부족 공식 안내 및 I_01 기준 선택 바 -->
-        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-2 text-xs">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-              <span class="font-semibold text-[var(--foreground)]">- I_01 :</span>
-              <span class="text-[var(--muted-foreground)]">shiphero의 재고로 US 3PL에 위치, 주간 판매량 기준으로 과부족 정리</span>
-              <span class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-600 dark:text-blue-400 font-mono font-bold">(과부족 = I_01 - S)</span>
-              <span class="font-semibold text-[var(--foreground)]">, 3주 LT</span>
-            </div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="w-2 h-2 rounded-full bg-purple-500"></span>
-              <span class="font-semibold text-[var(--foreground)]">- I_02 :</span>
-              <span class="text-[var(--muted-foreground)]">BJ-AS의 재고로 KR에 위치(수기 입력 고정), I_01 재고 감안 주간 판매량 기준 과부족 정리</span>
-              <span class="px-2 py-0.5 rounded bg-purple-500/15 text-purple-600 dark:text-purple-400 font-mono font-bold">(과부족 = I_02 + I_01 - S)</span>
-              <span class="font-semibold text-[var(--foreground)]">, 12주 LT (위 현황을 바탕으로 발주 진행)</span>
-            </div>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <div class="inline-flex items-center gap-1.5 rounded-lg bg-[var(--card)] px-3 py-1.5 border border-blue-500/40 text-[11px]">
-              <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-bold" title="ShipHero Available(가용재고) 수량 고정 기준 (${getShipHeroSummaryTuple('available')})">
-                I_01: Available 고정 (${getShipHeroSummaryTuple('available')})
-              </span>
-              <span class="text-[10px] font-mono text-[var(--muted-foreground)]" title="참고용 ShipHero On Hand 수량 (${getShipHeroSummaryTuple('on_hand')})">
-                On Hand 참고: (${getShipHeroSummaryTuple('on_hand')})
+        <!-- 1. 주요 지표 메인 컨테이너 (orna Analytics Style) -->
+        <div class="orna-card rounded-2xl p-5 md:p-6 space-y-5">
+          <!-- 상단 타이틀 + 반영 배지 + 필터 필 바 -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h2 class="text-lg font-extrabold tracking-tight text-[var(--foreground)]">주요 지표</h2>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#DCFCE7] text-[#15803D] dark:bg-emerald-500/20 dark:text-emerald-300">
+                ✓ ${currW} (${SHIPHERO_SEED_MONDAY}) · ShipHero Available 고정 반영
               </span>
             </div>
-            ${psiStatusFilter !== 'ALL' ? `
-              <button onclick="setPsiStatusFilter('ALL')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold hover:underline">
-                필터 해제 ✕
+
+            <!-- 상태 필터 필 스트립 (오늘/어제/3일 스타일) -->
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--secondary)] border border-[var(--border)] self-start lg:self-auto">
+              <button type="button" onclick="setPsiStatusFilter('ALL')" class="px-3 py-1 rounded-full text-xs transition-all ${psiStatusFilter === 'ALL' ? 'bg-[var(--card)] text-[var(--foreground)] font-bold shadow-xs border border-[var(--border)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium'}">
+                전체 (${counts.ALL})
               </button>
-            ` : ''}
+              <button type="button" onclick="setPsiStatusFilter('I01_SHORT')" class="px-3 py-1 rounded-full text-xs transition-all ${psiStatusFilter === 'I01_SHORT' ? 'bg-[var(--card)] text-[#E11D48] font-bold shadow-xs border border-[var(--border)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium'}">
+                I_01 부족 (${counts.I01_SHORT})
+              </button>
+              <button type="button" onclick="setPsiStatusFilter('I02_SHORT')" class="px-3 py-1 rounded-full text-xs transition-all ${psiStatusFilter === 'I02_SHORT' ? 'bg-[var(--card)] text-[#7C3AED] font-bold shadow-xs border border-[var(--border)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium'}">
+                I_02 발주 (${counts.I02_SHORT})
+              </button>
+              <button type="button" onclick="setPsiStatusFilter('OPTIMAL')" class="px-3 py-1 rounded-full text-xs transition-all ${psiStatusFilter === 'OPTIMAL' ? 'bg-[var(--card)] text-[#059669] font-bold shadow-xs border border-[var(--border)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium'}">
+                안정 (${counts.OPTIMAL})
+              </button>
+            </div>
+          </div>
+
+          <!-- 4열 KPI 메트릭 카드 (orna Analytics Style) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+            <div onclick="setPsiStatusFilter('ALL')" class="cursor-pointer p-5 rounded-2xl border bg-[var(--card)] transition-all ${psiStatusFilter === 'ALL' ? 'border-[#0070F3] ring-2 ring-[#0070F3]/15' : 'border-[var(--border)] hover:border-neutral-300 dark:hover:border-neutral-600'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">관리 단품 SKU</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#DCFCE7] text-[#15803D] dark:bg-emerald-500/20 dark:text-emerald-300">${currWeekRange}</span>
+              </div>
+              <div class="mt-2.5 text-[26px] leading-tight font-extrabold tracking-tight text-[var(--foreground)] font-mono">
+                ${counts.ALL}<span class="text-base font-bold ml-0.5 font-sans">종</span>
+              </div>
+              <div class="mt-2 text-[11px] text-[var(--muted-foreground)]">최근 3주 평균 판매합계 <b class="text-[var(--foreground)]">${sumWeeklySales.toLocaleString()}개</b>/주</div>
+            </div>
+
+            <div onclick="setPsiStatusFilter('I01_SHORT')" class="cursor-pointer p-5 rounded-2xl border bg-[var(--card)] transition-all ${psiStatusFilter === 'I01_SHORT' ? 'border-[#0070F3] ring-2 ring-[#0070F3]/15' : 'border-[var(--border)] hover:border-neutral-300 dark:hover:border-neutral-600'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">I_01 재고 (ShipHero US)</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#EFF6FF] text-[#0070F3] dark:bg-blue-500/20 dark:text-blue-300">3주 LT</span>
+              </div>
+              <div class="mt-2.5 text-[26px] leading-tight font-extrabold tracking-tight text-[#0070F3] font-mono">
+                ${sumInv01.toLocaleString()}<span class="text-base font-bold ml-0.5 font-sans">개</span>
+              </div>
+              <div class="mt-2 text-[11px] text-[var(--muted-foreground)]">
+                부족예상 <b class="${counts.I01_SHORT > 0 ? 'text-[#E11D48]' : 'text-[#059669]'}">${counts.I01_SHORT} SKU</b> · 과부족 = I_01 - S
+              </div>
+            </div>
+
+            <div onclick="setPsiStatusFilter('I02_SHORT')" class="cursor-pointer p-5 rounded-2xl border bg-[var(--card)] transition-all ${psiStatusFilter === 'I02_SHORT' ? 'border-[#0070F3] ring-2 ring-[#0070F3]/15' : 'border-[var(--border)] hover:border-neutral-300 dark:hover:border-neutral-600'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">I_02 재고 (BJ-AS KR)</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#DCFCE7] text-[#15803D] dark:bg-emerald-500/20 dark:text-emerald-300">12주 LT</span>
+              </div>
+              <div class="mt-2.5 text-[26px] leading-tight font-extrabold tracking-tight text-[var(--foreground)] font-mono">
+                ${sumInv02.toLocaleString()}<span class="text-base font-bold ml-0.5 font-sans">개</span>
+              </div>
+              <div class="mt-2 text-[11px] text-[var(--muted-foreground)]">
+                발주검토 <b class="${counts.I02_SHORT > 0 ? 'text-[#E11D48]' : 'text-[var(--foreground)]'}">${counts.I02_SHORT} SKU</b> · 통합재고(I_02+I_01) - S
+              </div>
+            </div>
+
+            <div onclick="setPsiStatusFilter('OPTIMAL')" class="cursor-pointer p-5 rounded-2xl border bg-[var(--card)] transition-all ${psiStatusFilter === 'OPTIMAL' ? 'border-[#0070F3] ring-2 ring-[#0070F3]/15' : 'border-[var(--border)] hover:border-neutral-300 dark:hover:border-neutral-600'}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">전 구간 수급 안정</span>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#EFF6FF] text-[#0070F3] dark:bg-blue-500/20 dark:text-blue-300">전체</span>
+              </div>
+              <div class="mt-2.5 text-[26px] leading-tight font-extrabold tracking-tight font-mono ${counts.I01_SHORT > 0 ? 'text-[#E11D48]' : 'text-[#059669]'}">
+                ${counts.OPTIMAL}<span class="text-base font-bold text-[var(--muted-foreground)] mx-1">/</span><span class="text-[#059669]">${counts.ALL}</span><span class="text-sm font-bold text-[var(--muted-foreground)] ml-1 font-sans">SKU</span>
+              </div>
+              <div class="mt-2 text-[11px] text-[var(--muted-foreground)]">
+                합산 총재고 <b class="text-[var(--foreground)]">${(sumInv01 + sumInv02).toLocaleString()}개</b> · 9주 과부족(+) 기준
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- 3. 9주(과거 2주 + 현재 + 미래 6주) 4행(P / S / I_01 / I_02) PSI 테이블 -->
-        <div class="border border-[var(--border)] rounded-2xl overflow-hidden bg-[var(--background)]/40">
+        <!-- 2. SKU별 주간 수급·재고 매트릭스 테이블 (orna Analytics Table Card) -->
+        <div class="orna-card rounded-2xl overflow-hidden">
+          <!-- 테이블 상단 타이틀 + 기준 안내 바 -->
+          <div class="px-5 py-4 border-b border-[var(--border)] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="text-sm font-extrabold text-[var(--foreground)]">SKU별 주간 수급·재고 현황</h3>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[var(--secondary)] text-[var(--muted-foreground)]">P · S · I_01 · I_02</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--muted-foreground)]">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#0070F3]"></span>
+                  <b class="text-[var(--foreground)]">I_01</b> US 3PL (과부족 = I_01 - S, 3주 LT)
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+                  <b class="text-[var(--foreground)]">I_02</b> BJ-AS KR (통합재고 I_02+I_01 - S, 12주 LT)
+                </span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <div class="inline-flex items-center gap-2 rounded-full bg-[var(--secondary)] px-3 py-1 border border-[var(--border)] text-[11px]">
+                <span class="font-bold text-[#0070F3]" title="ShipHero Available(가용재고) 수량 고정 기준 (${getShipHeroSummaryTuple('available')})">
+                  Available (${getShipHeroSummaryTuple('available')})
+                </span>
+                <span class="text-[var(--border)]">|</span>
+                <span class="font-mono text-[10px] text-[var(--muted-foreground)]" title="참고용 ShipHero On Hand 수량 (${getShipHeroSummaryTuple('on_hand')})">
+                  OH (${getShipHeroSummaryTuple('on_hand')})
+                </span>
+              </div>
+              ${psiStatusFilter !== 'ALL' ? `
+                <button onclick="setPsiStatusFilter('ALL')" class="px-2.5 py-1 rounded-full bg-[#FFE4E6] text-[#BE123C] text-[11px] font-bold hover:opacity-80">
+                  필터 해제 ✕
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
           <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <!-- 상단 구간 그룹 헤더 (과거 2주 / 현재 / 미래 6주) -->
-                <tr class="border-b border-[var(--border)] text-[11px] font-bold text-center">
-                  <th colspan="2" class="py-1.5 px-3 bg-[var(--background)] border-r border-[var(--border)] text-left text-[var(--muted-foreground)]">구분 (과거 2주 + 현재 + 미래 6주)</th>
-                  <th colspan="2" class="py-1.5 px-2 bg-sky-500/10 text-sky-700 dark:text-sky-300 border-r border-[var(--border)]">과거 2주</th>
-                  <th colspan="1" class="py-1.5 px-2 bg-blue-600/20 text-blue-700 dark:text-blue-200 border-r border-[var(--border)]">현재</th>
-                  <th colspan="6" class="py-1.5 px-2 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-r border-[var(--border)]">미래 6주</th>
-                  <th class="py-1.5 px-3 bg-[var(--background)] text-[var(--muted-foreground)]">비고 (발주/현황)</th>
+                <tr class="border-b border-[var(--border)] text-[11px] font-semibold text-center bg-[#FAFAFA] dark:bg-[#1B1D25]">
+                  <th colspan="2" class="py-2 px-4 border-r border-[var(--border)] text-left text-[var(--muted-foreground)]">구분 (과거 2주 + 현재 + 미래 6주)</th>
+                  <th colspan="2" class="py-2 px-2 text-[var(--muted-foreground)] border-r border-[var(--border)]">과거 2주</th>
+                  <th colspan="1" class="py-2 px-2 bg-[#EFF6FF] dark:bg-blue-500/15 text-[#0070F3] font-bold border-r border-[var(--border)]">현재</th>
+                  <th colspan="6" class="py-2 px-2 text-[var(--muted-foreground)] border-r border-[var(--border)]">미래 6주</th>
+                  <th class="py-2 px-3 text-[var(--muted-foreground)]">비고 (발주/현황)</th>
                 </tr>
-                <tr class="border-b border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
-                  <th class="py-2.5 px-3 min-w-[215px] font-bold sticky left-0 bg-[var(--background)] z-10 border-r border-[var(--border)]">단품 SKU / 월요일 기초재고</th>
-                  <th class="py-2.5 px-2.5 min-w-[155px] font-bold border-r border-[var(--border)]">PSI 항목 (과부족 공식)</th>
+                <tr class="border-b border-[var(--border)] bg-[#FAFAFA] dark:bg-[#1B1D25] text-[var(--muted-foreground)]">
+                  <th class="py-2.5 px-4 min-w-[225px] font-semibold sticky left-0 bg-[#FAFAFA] dark:bg-[#1B1D25] z-10 border-r border-[var(--border)]">단품 SKU / 기초재고</th>
+                  <th class="py-2.5 px-3 min-w-[160px] font-semibold border-r border-[var(--border)]">PSI 항목</th>
                   ${PSI_WEEKS.map(wk => {
-                    let thCls = 'bg-[var(--background)] text-[var(--muted-foreground)]';
-                    if (wk.phase === 'past') thCls = 'bg-sky-500/5 text-[var(--muted-foreground)]';
-                    if (wk.phase === 'current') thCls = 'bg-blue-600/15 text-blue-700 dark:text-blue-200 ring-1 ring-inset ring-blue-500/40';
-                    if (wk.phase === 'future') thCls = 'bg-indigo-500/5 text-[var(--foreground)]';
+                    let thCls = 'bg-[#FAFAFA] dark:bg-[#1B1D25] text-[var(--muted-foreground)]';
+                    if (wk.phase === 'current') thCls = 'bg-[#EFF6FF] dark:bg-blue-500/15 text-[#0070F3]';
                     return `
-                      <th class="py-2 px-2 text-center min-w-[94px] border-r border-[var(--border)] ${thCls}">
-                        <div class="text-xs font-extrabold text-[var(--foreground)]">${wk.code}</div>
-                        <div class="text-[10px] font-mono opacity-85">${wk.dateRange}</div>
+                      <th class="py-2 px-2 text-center min-w-[96px] border-r border-[var(--border)] ${thCls}">
+                        <div class="text-xs font-extrabold ${wk.phase === 'current' ? 'text-[#0070F3]' : 'text-[var(--foreground)]'}">${wk.code}</div>
+                        <div class="text-[10px] font-mono opacity-80">${wk.dateRange}</div>
                       </th>
                     `;
                   }).join('')}
-                  <th class="py-2.5 px-3 min-w-[180px] font-bold text-center">과부족 요약 &amp; 발주 안내</th>
+                  <th class="py-2.5 px-3 min-w-[195px] font-semibold text-center">과부족 요약 &amp; 소진 예측</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[var(--border)]">
+              <tbody class="divide-y divide-[var(--border)] bg-[var(--card)]">
                 ${filteredList.map(({ entry, calc }) => {
                   const cleanModel = normalizePsiModelName(entry.model);
                   const cleanSku = normalizePsiModelName(entry.shipheroSku);
                   const mEsc = escapeHtml(cleanModel);
                   return `
                     <!-- Row 1: P (Production - 빈칸 수동 입력, 12주 LT) -->
-                    <tr class="hover:bg-[var(--secondary)]/30 transition-colors">
-                      <td rowspan="4" class="p-3 align-top sticky left-0 bg-[var(--card)] z-10 border-r border-[var(--border)]">
-                        <div class="space-y-2">
-                          <div class="flex items-start gap-2">
+                    <tr class="hover:bg-[var(--secondary)]/40 transition-colors">
+                      <td rowspan="4" class="p-3.5 align-top sticky left-0 bg-[var(--card)] z-10 border-r border-[var(--border)]">
+                        <div class="space-y-2.5">
+                          <div class="flex items-start gap-2.5">
                             ${entry.image ? `
-                              <img src="${entry.image}" alt="${mEsc}" class="w-10 h-10 rounded-lg bg-white border border-[var(--border)] p-0.5 object-contain shrink-0" />
+                              <img src="${entry.image}" alt="${mEsc}" class="w-10 h-10 rounded-xl bg-white border border-[var(--border)] p-1 object-contain shrink-0" />
                             ` : ''}
                             <div class="min-w-0">
-                              <div class="flex items-center gap-1 flex-wrap">
+                              <div class="flex items-center gap-1.5 flex-wrap">
                                 ${buyerBadge(entry.buyer)}
-                                <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-indigo-500/10 text-indigo-500">${escapeHtml(cleanSku)}</span>
+                                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-[#EFF6FF] text-[#0070F3] dark:bg-blue-500/15 dark:text-blue-300">${escapeHtml(cleanSku)}</span>
                               </div>
                               <div class="font-extrabold text-[var(--foreground)] text-xs mt-1 truncate" title="${mEsc}">${mEsc}</div>
                               <div class="text-[11px] text-[var(--muted-foreground)] truncate" title="${escapeHtml(entry.shipheroName)}">${escapeHtml(entry.shipheroName)}</div>
                             </div>
                           </div>
 
-                          <div class="pt-1.5 border-t border-[var(--border)] grid grid-cols-2 gap-1.5">
-                            <div class="p-1.5 rounded-lg bg-blue-500/5 border border-blue-500/20">
-                              <label class="block text-[10px] font-bold text-blue-600 dark:text-blue-400" title="매주 월요일 ShipHero에서 업데이트되는 재고">I_01 (월요일 재고)</label>
-                              <div class="flex items-center gap-1 mt-0.5">
+                          <div class="pt-2 border-t border-[var(--border)] grid grid-cols-2 gap-2">
+                            <div class="p-2 rounded-xl bg-[var(--secondary)]/70 border border-[var(--border)]">
+                              <label class="block text-[10px] font-semibold text-[#0070F3]" title="매주 월요일 ShipHero에서 업데이트되는 재고">I_01 (US 3PL)</label>
+                              <div class="flex items-center gap-1 mt-1">
                                 <input type="number" min="0" value="${entry.inv01Current}"
                                   onchange="updatePsiStock('${mEsc}', 'inv01Current', this.value)"
-                                  class="w-full px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono font-bold text-xs text-[var(--foreground)] focus:outline-none focus:border-blue-500" />
+                                  class="w-full px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono font-bold text-xs text-[var(--foreground)] focus:outline-none focus:border-[#0070F3]" />
                               </div>
-                              <div class="text-[9px] font-mono text-[var(--muted-foreground)] mt-0.5">OH:${entry.inv01OnHand} / AV:${entry.inv01Available}</div>
+                              <div class="text-[9px] font-mono text-[var(--muted-foreground)] mt-1">OH:${entry.inv01OnHand} / AV:${entry.inv01Available}</div>
                             </div>
-                            <div class="p-1.5 rounded-lg bg-purple-500/5 border border-purple-500/20">
-                              <label class="block text-[10px] font-bold text-purple-600 dark:text-purple-400" title="사용자 수기 업데이트 재고 (자동 변경 금지)">I_02 (BJ-AS 수기)</label>
-                              <div class="flex items-center gap-1 mt-0.5">
+                            <div class="p-2 rounded-xl bg-[var(--secondary)]/70 border border-[var(--border)]">
+                              <label class="block text-[10px] font-semibold text-[#059669]" title="사용자 수기 업데이트 재고 (자동 변경 금지)">I_02 (BJ-AS)</label>
+                              <div class="flex items-center gap-1 mt-1">
                                 <input type="number" min="0" value="${entry.inv02Current}"
                                   onchange="updatePsiStock('${mEsc}', 'inv02Current', this.value)"
-                                  class="w-full px-1.5 py-0.5 rounded bg-[var(--card)] border border-purple-500/40 font-mono font-bold text-xs text-[var(--foreground)] focus:outline-none focus:border-purple-500" />
+                                  class="w-full px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono font-bold text-xs text-[var(--foreground)] focus:outline-none focus:border-[#059669]" />
                               </div>
-                              <div class="text-[9px] font-mono text-purple-500 mt-0.5">수기 입력값 고정 관리</div>
+                              <div class="text-[9px] text-[var(--muted-foreground)] mt-1">수기 입력 고정</div>
                             </div>
                           </div>
 
-                          <!-- 최근 3주 평균 주간 판매수량 및 I_01 / I_02 예상 소진 주차수 명기 -->
-                          <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1 text-[10px] leading-snug">
+                          <!-- 최근 3주 평균 주간 판매수량 및 예상 소진 주차수 -->
+                          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1 text-[10px] leading-snug">
                             <div class="flex items-center justify-between">
-                              <span class="text-[var(--muted-foreground)] font-semibold">📊 최근 3주 평균 판매:</span>
-                              <span class="font-mono font-extrabold text-[var(--foreground)]">${calc.avgWeeklySales3W.toFixed(1)}개/주</span>
+                              <span class="text-[var(--muted-foreground)] font-medium">최근 3주 평균 판매</span>
+                              <span class="font-mono font-bold text-[var(--foreground)]">${calc.avgWeeklySales3W.toFixed(1)}개/주</span>
                             </div>
                             <div class="flex items-center justify-between">
-                              <span class="text-blue-600 dark:text-blue-400 font-semibold">· I_01 예상 소진:</span>
-                              <span class="font-mono font-bold text-blue-600 dark:text-blue-400">${calc.wosI01.toFixed(1)}주 <span class="text-[9px] font-normal text-[var(--muted-foreground)]">(${calc.i01DepletionLabel})</span></span>
+                              <span class="text-[#0070F3] font-medium">· I_01 예상 소진</span>
+                              <span class="font-mono font-bold text-[#0070F3]">${calc.wosI01.toFixed(1)}주 <span class="text-[9px] font-normal text-[var(--muted-foreground)]">(${calc.i01DepletionLabel})</span></span>
                             </div>
                             <div class="flex items-center justify-between">
-                              <span class="text-purple-600 dark:text-purple-400 font-semibold">· I_02 단독 소진:</span>
-                              <span class="font-mono font-bold text-purple-600 dark:text-purple-400">${calc.wosI02.toFixed(1)}주</span>
+                              <span class="text-[var(--muted-foreground)] font-medium">· I_02 단독 소진</span>
+                              <span class="font-mono font-bold text-[var(--foreground)]">${calc.wosI02.toFixed(1)}주</span>
                             </div>
-                            <div class="flex items-center justify-between pt-0.5 border-t border-[var(--border)]">
-                              <span class="text-emerald-600 dark:text-emerald-400 font-bold">· I_01+I_02 통합 소진:</span>
-                              <span class="font-mono font-extrabold text-emerald-600 dark:text-emerald-400">${calc.totalWos.toFixed(1)}주 <span class="text-[9px] font-normal text-[var(--muted-foreground)]">(${calc.totalDepletionLabel})</span></span>
+                            <div class="flex items-center justify-between pt-1 border-t border-[var(--border)]">
+                              <span class="text-[#059669] font-bold">· 통합 소진</span>
+                              <span class="font-mono font-extrabold text-[#059669]">${calc.totalWos.toFixed(1)}주 <span class="text-[9px] font-normal text-[var(--muted-foreground)]">(${calc.totalDepletionLabel})</span></span>
                             </div>
                           </div>
                         </div>
                       </td>
 
-                      <td class="py-1.5 px-2.5 border-r border-[var(--border)] bg-purple-500/5">
+                      <td class="py-2 px-3 border-r border-[var(--border)] bg-[#FAFAFA]/60 dark:bg-[#1B1D25]/40">
                         <div class="flex items-center justify-between">
                           <span class="font-extrabold text-[var(--foreground)]">P</span>
-                          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-purple-500/15 text-purple-600 dark:text-purple-300">12주 LT</span>
+                          <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-[var(--secondary)] text-[var(--muted-foreground)]">12주 LT</span>
                         </div>
                         <div class="text-[10px] text-[var(--muted-foreground)]">Production (수동 입력)</div>
                       </td>
@@ -3103,55 +3132,54 @@
                       ${PSI_WEEKS.map((wk, w) => {
                         const rawP = entry.production[w];
                         const hasVal = rawP !== '' && rawP !== null && rawP !== undefined && Number(rawP) > 0;
-                        const cellBg = wk.phase === 'current' ? 'bg-emerald-500/5' : (wk.phase === 'past' ? 'bg-purple-500/5' : '');
+                        const cellBg = wk.phase === 'current' ? 'bg-[#EFF6FF]/45 dark:bg-blue-500/10' : '';
                         const reqWeekNum = wk.weekNum + PSI_LT_INV02;
                         const arrLabel = reqWeekNum > 52 ? `27년 ${reqWeekNum - 52}w` : `${reqWeekNum}w`;
                         return `
-                          <td class="p-1 text-center border-r border-[var(--border)] ${cellBg}">
+                          <td class="p-1.5 text-center border-r border-[var(--border)] ${cellBg}">
                             <input type="number" min="0" placeholder=""
                               value="${hasVal ? rawP : ''}"
                               title="${wk.code} 생산 발주 입력 (12주 LT → ${arrLabel} 입고)"
                               onchange="updatePsiWeeklyCell('${mEsc}', 'production', ${w}, this.value)"
-                              class="w-full text-center py-1 px-1 rounded border ${hasVal ? 'border-purple-500 bg-purple-500/15 font-extrabold text-purple-600 dark:text-purple-300' : 'border-transparent hover:border-[var(--border)] bg-transparent'} font-mono text-xs focus:outline-none focus:border-purple-500 focus:bg-[var(--card)]" />
-                            ${hasVal ? `<div class="text-[9px] font-mono text-purple-500 leading-none mt-0.5">→${arrLabel}입고</div>` : ''}
+                              class="w-full text-center py-1 px-1 rounded-lg border ${hasVal ? 'border-[#0070F3] bg-[#EFF6FF] font-extrabold text-[#0070F3]' : 'border-transparent hover:border-[var(--border)] bg-transparent'} font-mono text-xs focus:outline-none focus:border-[#0070F3] focus:bg-[var(--card)]" />
+                            ${hasVal ? `<div class="text-[9px] font-mono text-[#0070F3] leading-none mt-0.5">→${arrLabel}입고</div>` : ''}
                           </td>
                         `;
                       }).join('')}
 
-                      <td rowspan="4" class="p-3 align-top bg-[var(--card)]/60 space-y-2">
-                        <div class="inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-bold ${calc.overallStatus.badgeCls}">
+                      <td rowspan="4" class="p-3.5 align-top bg-[var(--card)] space-y-2.5">
+                        <div class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold ${calc.overallStatus.badgeCls}">
                           ${calc.overallStatus.badge}
                         </div>
-                        <p class="text-[11px] text-[var(--muted-foreground)] leading-snug">
+                        <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">
                           ${escapeHtml(calc.overallStatus.actionMsg)}
                         </p>
-                        <!-- 우측 요약: 1. 최근 3주 평균 판매량 / 2. I_01, I_02 예상 소진 주차수 -->
-                        <div class="p-2 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[10px] space-y-1">
-                          <div class="font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-1 mb-1">⏱️ 판매 속도 &amp; 예상 소진 주차수</div>
+                        <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-[10px] space-y-1">
+                          <div class="font-bold text-[var(--foreground)] border-b border-[var(--border)] pb-1 mb-1">판매 속도 &amp; 소진 예측</div>
                           <div class="flex items-center justify-between">
-                            <span class="text-[var(--muted-foreground)]">평균 주간판매(최근3주):</span>
+                            <span class="text-[var(--muted-foreground)]">평균 주간판매(3주)</span>
                             <b class="font-mono text-[var(--foreground)]">${calc.avgWeeklySales3W.toFixed(1)}개/주</b>
                           </div>
                           <div class="flex items-center justify-between">
-                            <span class="text-blue-600 dark:text-blue-400">I_01(${entry.inv01Current.toLocaleString()}) 소진:</span>
-                            <b class="font-mono text-blue-600 dark:text-blue-400">약 ${calc.wosI01.toFixed(1)}주 (${calc.i01DepletionLabel})</b>
+                            <span class="text-[#0070F3]">I_01(${entry.inv01Current.toLocaleString()}) 소진</span>
+                            <b class="font-mono text-[#0070F3]">약 ${calc.wosI01.toFixed(1)}주 (${calc.i01DepletionLabel})</b>
                           </div>
                           <div class="flex items-center justify-between">
-                            <span class="text-purple-600 dark:text-purple-400">I_02(${entry.inv02Current.toLocaleString()}) 소진:</span>
-                            <b class="font-mono text-purple-600 dark:text-purple-400">약 ${calc.wosI02.toFixed(1)}주</b>
+                            <span class="text-[var(--muted-foreground)]">I_02(${entry.inv02Current.toLocaleString()}) 소진</span>
+                            <b class="font-mono text-[var(--foreground)]">약 ${calc.wosI02.toFixed(1)}주</b>
                           </div>
                           <div class="flex items-center justify-between pt-1 border-t border-[var(--border)]">
-                            <span class="font-bold text-emerald-600 dark:text-emerald-400">합산(${calc.totalCombinedStock.toLocaleString()}) 소진:</span>
-                            <b class="font-mono text-emerald-600 dark:text-emerald-400">약 ${calc.totalWos.toFixed(1)}주 (${calc.totalDepletionLabel})</b>
+                            <span class="font-bold text-[#059669]">합산(${calc.totalCombinedStock.toLocaleString()}) 소진</span>
+                            <b class="font-mono text-[#059669]">약 ${calc.totalWos.toFixed(1)}주 (${calc.totalDepletionLabel})</b>
                           </div>
                         </div>
                         <div class="text-[10px] font-mono text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)] space-y-0.5">
-                          <div>· ${PSI_WEEKS[2]?.code || '48w'} I_01-S = <b class="text-[var(--foreground)]">${calc.currI01Diff >= 0 ? '+' : ''}${calc.currI01Diff.toLocaleString()}</b></div>
-                          <div>· ${PSI_WEEKS[2]?.code || '48w'} I_02+I_01-S = <b class="text-[var(--foreground)]">${calc.currI02Diff >= 0 ? '+' : ''}${calc.currI02Diff.toLocaleString()}</b></div>
+                          <div>· ${PSI_WEEKS[2]?.code || '53w'} I_01-S = <b class="text-[var(--foreground)]">${calc.currI01Diff >= 0 ? '+' : ''}${calc.currI01Diff.toLocaleString()}</b></div>
+                          <div>· ${PSI_WEEKS[2]?.code || '53w'} I_02+I_01-S = <b class="text-[var(--foreground)]">${calc.currI02Diff >= 0 ? '+' : ''}${calc.currI02Diff.toLocaleString()}</b></div>
                         </div>
                         ${calc.inv02ProdSchedule.length > 0 ? `
-                          <div class="p-1.5 rounded-lg bg-purple-500/10 border border-purple-500/25 text-[10px] text-purple-600 dark:text-purple-300 space-y-0.5">
-                            <div class="font-bold">📌 P 발주 입력 내역 (12주 LT):</div>
+                          <div class="p-2 rounded-xl bg-[#EFF6FF] dark:bg-blue-500/15 border border-[#0070F3]/25 text-[10px] text-[#0070F3] space-y-0.5">
+                            <div class="font-bold">📌 P 발주 입력 내역 (12주 LT)</div>
                             ${calc.inv02ProdSchedule.map(ps => `
                               <div class="font-mono">${ps.reqCode}: <b>${ps.qty}</b>개 (→${ps.arrivalLabel})</div>
                             `).join('')}
@@ -3160,34 +3188,34 @@
                       </td>
                     </tr>
 
-                    <!-- Row 2: S (Sales - 과거 2주 ShipHero 실제 출고수량 + 현재/미래 6주 최근 출고 평균 자동 반영) -->
-                    <tr class="hover:bg-[var(--secondary)]/30 transition-colors">
-                      <td class="py-1.5 px-2.5 border-r border-[var(--border)]">
+                    <!-- Row 2: S (Sales) -->
+                    <tr class="hover:bg-[var(--secondary)]/40 transition-colors">
+                      <td class="py-2 px-3 border-r border-[var(--border)]">
                         <div class="flex items-center justify-between">
                           <span class="font-extrabold text-[var(--foreground)]">S</span>
-                          <span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-sky-500/15 text-sky-700 dark:text-sky-300">출고실적·평균</span>
+                          <span class="px-1.5 py-0.5 rounded-md text-[9px] font-medium bg-[var(--secondary)] text-[var(--muted-foreground)]">실적·평균</span>
                         </div>
-                        <div class="text-[10px] text-[var(--muted-foreground)] leading-tight mt-0.5">과거2주: 실제 출고 / 미래: 최근 출고평균</div>
+                        <div class="text-[10px] text-[var(--muted-foreground)] leading-tight mt-0.5">과거2주 실적 / 미래 평균</div>
                       </td>
                       ${PSI_WEEKS.map((wk, w) => {
                         const sVal = calc.sales[w];
-                        const cellBg = wk.phase === 'current' ? 'bg-emerald-500/5' : (wk.phase === 'past' ? 'bg-purple-500/5' : '');
+                        const cellBg = wk.phase === 'current' ? 'bg-[#EFF6FF]/45 dark:bg-blue-500/10' : '';
                         return `
-                          <td class="p-1 text-center border-r border-[var(--border)] ${cellBg}">
+                          <td class="p-1.5 text-center border-r border-[var(--border)] ${cellBg}">
                             <input type="number" min="0" value="${sVal}"
                               onchange="updatePsiWeeklyCell('${mEsc}', 'sales', ${w}, this.value)"
-                              class="w-full text-center py-1 px-1 rounded border border-transparent hover:border-[var(--border)] bg-transparent font-mono font-semibold text-xs text-[var(--foreground)] focus:outline-none focus:border-blue-500 focus:bg-[var(--card)]" />
+                              class="w-full text-center py-1 px-1 rounded-lg border border-transparent hover:border-[var(--border)] bg-transparent font-mono font-semibold text-xs text-[var(--foreground)] focus:outline-none focus:border-[#0070F3] focus:bg-[var(--card)]" />
                           </td>
                         `;
                       }).join('')}
                     </tr>
 
                     <!-- Row 3: I_01 (ShipHero 재고, 과부족 = I_01 - S, 3주 LT) -->
-                    <tr class="hover:bg-[var(--secondary)]/30 transition-colors">
-                      <td class="py-1.5 px-2.5 border-r border-[var(--border)] bg-blue-500/5">
+                    <tr class="hover:bg-[var(--secondary)]/40 transition-colors">
+                      <td class="py-2 px-3 border-r border-[var(--border)] bg-[#EFF6FF]/40 dark:bg-blue-500/5">
                         <div class="flex items-center justify-between">
-                          <span class="font-extrabold text-blue-600 dark:text-blue-400">I_01</span>
-                          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-blue-500/15 text-blue-600 dark:text-blue-300">3주 LT</span>
+                          <span class="font-extrabold text-[#0070F3]">I_01</span>
+                          <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-[#EFF6FF] text-[#0070F3] dark:bg-blue-500/15 dark:text-blue-300">3주 LT</span>
                         </div>
                         <div class="text-[10px] text-[var(--muted-foreground)]">과부족 = I_01 - S</div>
                       </td>
@@ -3195,13 +3223,13 @@
                         const i01 = calc.inv01[w];
                         const d01 = calc.i01Diff[w];
                         const st01 = calc.inv01WeekStatus[w];
-                        const tdBg = wk.phase === 'current' ? 'bg-emerald-500/10' : (wk.phase === 'past' ? 'bg-purple-500/5' : '');
-                        const numCls = d01 < 0 ? 'text-rose-600 dark:text-rose-400 font-extrabold' : 'text-[var(--foreground)] font-bold';
+                        const tdBg = wk.phase === 'current' ? 'bg-[#EFF6FF]/55 dark:bg-blue-500/10' : '';
+                        const numCls = d01 < 0 ? 'text-[#E11D48] font-extrabold' : 'text-[var(--foreground)] font-bold';
                         return `
-                          <td class="py-1.5 px-1.5 text-center border-r border-[var(--border)] font-mono space-y-0.5 ${tdBg}"
+                          <td class="py-2 px-1.5 text-center border-r border-[var(--border)] font-mono space-y-1 ${tdBg}"
                               title="${wk.code} I_01(${i01}) - S(${calc.sales[w]}) = 과부족 ${d01}">
                             <div class="${numCls}">${i01.toLocaleString()}</div>
-                            <div class="inline-block px-1.5 py-0.2 rounded border text-[9px] font-sans font-bold leading-tight ${st01.cls}">
+                            <div class="inline-block px-1.5 py-0.5 rounded-full border text-[9px] font-sans font-semibold leading-tight ${st01.cls}">
                               ${st01.label}
                             </div>
                           </td>
@@ -3210,11 +3238,11 @@
                     </tr>
 
                     <!-- Row 4: I_02 (BJ-AS + ShipHero 통합재고 기준 주차별 차감, 과부족 = (I_02 + I_01) - S, 12주 LT) -->
-                    <tr class="border-b-2 border-[var(--border)] hover:bg-[var(--secondary)]/30 transition-colors">
-                      <td class="py-1.5 px-2.5 border-r border-[var(--border)] bg-amber-500/5">
+                    <tr class="border-b-2 border-[var(--border)] hover:bg-[var(--secondary)]/40 transition-colors">
+                      <td class="py-2 px-3 border-r border-[var(--border)] bg-[#ECFDF5]/45 dark:bg-emerald-500/5">
                         <div class="flex items-center justify-between">
-                          <span class="font-extrabold text-amber-600 dark:text-amber-400">I_02</span>
-                          <span class="px-1.5 py-0.2 rounded text-[10px] font-mono bg-purple-500/15 text-purple-600 dark:text-purple-300">12주 LT</span>
+                          <span class="font-extrabold text-[#059669]">I_02</span>
+                          <span class="px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-[#DCFCE7] text-[#15803D] dark:bg-emerald-500/20 dark:text-emerald-300">12주 LT</span>
                         </div>
                         <div class="text-[10px] text-[var(--muted-foreground)]">통합재고(I_02+I_01) - S</div>
                       </td>
@@ -3223,13 +3251,13 @@
                         const sVal = calc.sales[w];
                         const d02 = calc.i02Diff[w];
                         const st02 = calc.inv02WeekStatus[w];
-                        const tdBg = wk.phase === 'current' ? 'bg-emerald-500/10' : (wk.phase === 'past' ? 'bg-purple-500/5' : '');
-                        const numCls02 = d02 < 0 ? 'text-rose-600 dark:text-rose-400 font-extrabold' : 'text-[var(--foreground)] font-bold';
+                        const tdBg = wk.phase === 'current' ? 'bg-[#EFF6FF]/55 dark:bg-blue-500/10' : '';
+                        const numCls02 = d02 < 0 ? 'text-[#E11D48] font-extrabold' : 'text-[var(--foreground)] font-bold';
                         return `
-                          <td class="py-1.5 px-1.5 text-center border-r border-[var(--border)] font-mono space-y-0.5 ${tdBg}"
+                          <td class="py-2 px-1.5 text-center border-r border-[var(--border)] font-mono space-y-1 ${tdBg}"
                               title="${wk.code} 통합재고(I_02+I_01=${i02.toLocaleString()}) - S(${sVal.toLocaleString()}) = 과부족 ${d02.toLocaleString()}">
                             <div class="${numCls02}">${i02.toLocaleString()}</div>
-                            <div class="inline-block px-1.5 py-0.2 rounded border text-[9px] font-sans font-bold leading-tight ${st02.cls}">
+                            <div class="inline-block px-1.5 py-0.5 rounded-full border text-[9px] font-sans font-semibold leading-tight ${st02.cls}">
                               ${st02.label}
                             </div>
                           </td>
@@ -3240,6 +3268,47 @@
                 }).join('')}
               </tbody>
             </table>
+          </div>
+        </div>
+
+        <!-- 3. Recharts 주간 수급 추이 & 소진 주차수 시각화 카드 (orna Analytics Style) -->
+        <div class="orna-card rounded-2xl p-5 md:p-6 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h3 class="text-sm font-extrabold text-[var(--foreground)]">수급 추이 &amp; 예상 소진 분석</h3>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#EFF6FF] text-[#0070F3] dark:bg-blue-500/20 dark:text-blue-300">최근 3주 평균 기준</span>
+            </div>
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-full bg-[var(--secondary)] border border-[var(--border)]">
+              <button type="button" onclick="selectPsiChartSku('ALL')" class="px-3 py-1 rounded-full text-[11px] transition-all ${psiSelectedChartSku === 'ALL' ? 'bg-[#0070F3] text-white font-bold shadow-xs' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium'}">
+                전체 합산 (${entriesWithCalc.length}종)
+              </button>
+              ${entriesWithCalc.map(({ entry }) => {
+                const isSel = psiSelectedChartSku === entry.model;
+                const shortLabel = entry.shipheroSku.replace('CDO-999-', 'CDO-').replace('CCO-999-', 'CCO-');
+                return `
+                  <button type="button" onclick="selectPsiChartSku('${escapeHtml(entry.model)}')" class="px-2.5 py-1 rounded-full text-[11px] font-mono transition-all ${isSel ? 'bg-[#0070F3] text-white font-bold shadow-xs' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium'}">
+                    ${escapeHtml(shortLabel)}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-4">
+            <div class="xl:col-span-7 p-4 rounded-2xl bg-[var(--background)]/60 border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[var(--foreground)]">9주간 (${PSI_WEEKS[0]?.code || '51w'}~${PSI_WEEKS[8]?.code || '6w'}) 주간 판매(S) · I_01 재고 · 과부족 추이 ${psiSelectedChartSku === 'ALL' ? '(전체 합산)' : `[${escapeHtml(psiSelectedChartSku)}]`}</span>
+              </div>
+              <div id="recharts-psi-weekly-trend" class="w-full h-[255px]"></div>
+            </div>
+
+            <div class="xl:col-span-5 p-4 rounded-2xl bg-[var(--background)]/60 border border-[var(--border)] space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[var(--foreground)]">SKU별 I_01 · I_02 예상 소진 주차수 (WOS)</span>
+                <span class="text-[10px] text-[var(--muted-foreground)]">막대 클릭 시 필터</span>
+              </div>
+              <div id="recharts-psi-wos-bar" class="w-full h-[255px]"></div>
+            </div>
           </div>
         </div>
       `;
@@ -3265,8 +3334,7 @@
 
     function toggleThemeMode() {
       const rootEl = document.documentElement;
-      const isDark = rootEl.classList.contains('dark') ||
-        (!rootEl.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const isDark = rootEl.classList.contains('dark');
       if (isDark) {
         rootEl.classList.remove('dark');
         rootEl.classList.add('light');
@@ -3284,9 +3352,7 @@
     function updateThemeBtnLabel() {
       const btn = document.getElementById('theme-toggle-btn');
       if (!btn) return;
-      const rootEl = document.documentElement;
-      const isDark = rootEl.classList.contains('dark') ||
-        (!rootEl.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const isDark = document.documentElement.classList.contains('dark');
       btn.innerHTML = isDark ? '☀️ 라이트' : '🌙 다크';
     }
 
@@ -3459,8 +3525,8 @@
             h(ComposedChart, { data: weeklyTrendData, margin: { top: 10, right: 16, left: -10, bottom: 0 } },
               h('defs', null,
                 h('linearGradient', { id: 'gradI01', x1: '0', y1: '0', x2: '0', y2: '1' },
-                  h('stop', { offset: '5%', stopColor: '#3b82f6', stopOpacity: 0.32 }),
-                  h('stop', { offset: '95%', stopColor: '#3b82f6', stopOpacity: 0.02 })
+                  h('stop', { offset: '5%', stopColor: '#0070F3', stopOpacity: 0.24 }),
+                  h('stop', { offset: '95%', stopColor: '#0070F3', stopOpacity: 0.02 })
                 )
               ),
               h(CartesianGrid, { strokeDasharray: '3 3', stroke: 'var(--chart-grid)', vertical: false }),
@@ -3468,10 +3534,10 @@
               h(YAxis, { tick: { fill: 'var(--muted-foreground)', fontSize: 11 }, axisLine: false, tickLine: false }),
               h(Tooltip, { contentStyle: tooltipStyle }),
               h(Legend, { wrapperStyle: { fontSize: '11px', paddingTop: '6px' } }),
-              h(ReferenceLine, { y: 0, stroke: '#0284c7', strokeDasharray: '4 4', strokeWidth: 1.5 }),
-              h(Area, { type: 'monotone', dataKey: 'I_01 (ShipHero 재고)', fill: 'url(#gradI01)', stroke: '#1d4ed8', strokeWidth: 2.5 }),
-              h(Bar, { dataKey: 'S (주간판매)', fill: '#0ea5e9', radius: [5, 5, 0, 0], barSize: 22 }),
-              h(Line, { type: 'monotone', dataKey: 'I_01 과부족 (I_01-S)', stroke: '#38bdf8', strokeWidth: 2.5, dot: { r: 4, fill: '#0284c7' } })
+              h(ReferenceLine, { y: 0, stroke: '#E11D48', strokeDasharray: '4 4', strokeWidth: 1.5 }),
+              h(Area, { type: 'monotone', dataKey: 'I_01 (ShipHero 재고)', fill: 'url(#gradI01)', stroke: '#0070F3', strokeWidth: 2.5 }),
+              h(Bar, { dataKey: 'S (주간판매)', fill: '#10B981', radius: [5, 5, 0, 0], barSize: 22 }),
+              h(Line, { type: 'monotone', dataKey: 'I_01 과부족 (I_01-S)', stroke: '#FF4D2A', strokeWidth: 2.5, dot: { r: 3.5, fill: '#FF4D2A' } })
             )
           )
         );
@@ -3507,14 +3573,14 @@
               h(CartesianGrid, { strokeDasharray: '3 3', stroke: 'var(--chart-grid)', vertical: false }),
               h(XAxis, { dataKey: 'sku', tick: { fill: 'var(--foreground)', fontSize: 11, fontWeight: 700 }, axisLine: false, tickLine: false }),
               h(YAxis, { yAxisId: 'left', tick: { fill: 'var(--muted-foreground)', fontSize: 11 }, axisLine: false, tickLine: false, unit: '주' }),
-              h(YAxis, { yAxisId: 'right', orientation: 'right', tick: { fill: '#0284c7', fontSize: 11 }, axisLine: false, tickLine: false, unit: '개' }),
+              h(YAxis, { yAxisId: 'right', orientation: 'right', tick: { fill: '#FF4D2A', fontSize: 11 }, axisLine: false, tickLine: false, unit: '개' }),
               h(Tooltip, { contentStyle: tooltipStyle }),
               h(Legend, { wrapperStyle: { fontSize: '11px', paddingTop: '6px' } }),
-              h(ReferenceLine, { yAxisId: 'left', y: 3, stroke: '#1d4ed8', strokeDasharray: '3 3', label: { value: '3주 LT', fill: '#1d4ed8', fontSize: 10 } }),
-              h(ReferenceLine, { yAxisId: 'left', y: 12, stroke: '#0284c7', strokeDasharray: '3 3', label: { value: '12주 LT', fill: '#0284c7', fontSize: 10 } }),
-              h(Bar, { yAxisId: 'left', dataKey: 'I_01 예상소진(주)', stackId: 'wos', fill: '#1d4ed8', barSize: 26, style: { cursor: 'pointer' } }),
-              h(Bar, { yAxisId: 'left', dataKey: 'I_02 예상소진(주)', stackId: 'wos', fill: '#38bdf8', radius: [6, 6, 0, 0], barSize: 26, style: { cursor: 'pointer' } }),
-              h(Line, { yAxisId: 'right', type: 'monotone', dataKey: '최근3주 평균판매(개/주)', stroke: '#0284c7', strokeWidth: 2.5, dot: { r: 4, fill: '#0284c7' } })
+              h(ReferenceLine, { yAxisId: 'left', y: 3, stroke: '#0070F3', strokeDasharray: '3 3', label: { value: '3주 LT', fill: '#0070F3', fontSize: 10 } }),
+              h(ReferenceLine, { yAxisId: 'left', y: 12, stroke: '#059669', strokeDasharray: '3 3', label: { value: '12주 LT', fill: '#059669', fontSize: 10 } }),
+              h(Bar, { yAxisId: 'left', dataKey: 'I_01 예상소진(주)', stackId: 'wos', fill: '#0070F3', barSize: 26, style: { cursor: 'pointer' } }),
+              h(Bar, { yAxisId: 'left', dataKey: 'I_02 예상소진(주)', stackId: 'wos', fill: '#10B981', radius: [6, 6, 0, 0], barSize: 26, style: { cursor: 'pointer' } }),
+              h(Line, { yAxisId: 'right', type: 'monotone', dataKey: '최근3주 평균판매(개/주)', stroke: '#FF4D2A', strokeWidth: 2.5, dot: { r: 3.5, fill: '#FF4D2A' } })
             )
           )
         );

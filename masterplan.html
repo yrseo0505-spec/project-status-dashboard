@@ -17,62 +17,48 @@
   <script crossorigin src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
   <style>
     :root {
-      --background: #eef5ff;
-      --foreground: #0a192f;
+      --background: #f5f6f8;
+      --foreground: #111827;
       --card: #ffffff;
-      --border: #c7ddff;
-      --muted-foreground: #3b5998;
-      --primary: #1d4ed8;
+      --border: #e5e7eb;
+      --muted-foreground: #6b7280;
+      --primary: #0070f3;
       --primary-foreground: #ffffff;
-      --secondary: #e0edff;
-      --secondary-foreground: #0f2952;
-      --chart-grid: #d4e5ff;
-      --chart-tooltip-bg: rgba(255, 255, 255, 0.97);
+      --secondary: #f3f4f6;
+      --secondary-foreground: #374151;
+      --chart-grid: #f0f1f4;
+      --chart-tooltip-bg: rgba(255, 255, 255, 0.98);
+      --orna-orange: #ff4d2a;
     }
     html.dark {
-      --background: #050d1f;
-      --foreground: #f0f7ff;
-      --card: #0b1936;
-      --border: #1b356b;
-      --muted-foreground: #8ab4f8;
-      --primary: #2563eb;
+      --background: #0d0e12;
+      --foreground: #f3f4f6;
+      --card: #16181f;
+      --border: #262933;
+      --muted-foreground: #9ca3af;
+      --primary: #0a84ff;
       --primary-foreground: #ffffff;
-      --secondary: #122854;
-      --secondary-foreground: #e8f1ff;
-      --chart-grid: #173060;
-      --chart-tooltip-bg: rgba(11, 25, 54, 0.97);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not(.light) {
-        --background: #050d1f;
-        --foreground: #f0f7ff;
-        --card: #0b1936;
-        --border: #1b356b;
-        --muted-foreground: #8ab4f8;
-        --primary: #2563eb;
-        --primary-foreground: #ffffff;
-        --secondary: #122854;
-        --secondary-foreground: #e8f1ff;
-        --chart-grid: #173060;
-        --chart-tooltip-bg: rgba(11, 25, 54, 0.97);
-      }
+      --secondary: #1e2029;
+      --secondary-foreground: #d1d5db;
+      --chart-grid: #232630;
+      --chart-tooltip-bg: rgba(22, 24, 31, 0.98);
+      --orna-orange: #ff5c38;
     }
     * { box-sizing: border-box; }
     body {
       font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Malgun Gothic', sans-serif;
-      background-image:
-        radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.14) 0px, transparent 48%),
-        radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.14) 0px, transparent 48%),
-        radial-gradient(at 50% 100%, rgba(37, 99, 235, 0.10) 0px, transparent 55%);
-      background-attachment: fixed;
+      background-color: var(--background);
+      color: var(--foreground);
+      font-feature-settings: "tnum" 1;
     }
-    header {
-      border-top: 3px solid #2563eb !important;
-      background: linear-gradient(135deg, var(--card) 0%, var(--secondary) 100%);
+    .orna-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     /* 구글 시트 스타일 틀 고정 (상단 타이틀 행 + 좌측 Task 열 고정) */
     .mp-freeze-viewport {
-      max-height: calc(100vh - 165px);
+      max-height: calc(100vh - 230px);
       overflow: auto;
       position: relative;
     }
@@ -86,7 +72,7 @@
       position: sticky;
       top: 28px;
       z-index: 30;
-      box-shadow: 0 2px 0 0 #2563eb;
+      box-shadow: 0 2px 0 0 #0070f3;
     }
     .mp-sticky-left-1 {
       position: sticky;
@@ -114,7 +100,7 @@
       max-width: 245px;
       z-index: 20;
       background-color: var(--card);
-      box-shadow: 2px 0 0 0 #2563eb;
+      box-shadow: 2px 0 0 0 #0070f3;
     }
     .mp-sticky-left-merged {
       position: sticky;
@@ -124,7 +110,7 @@
       max-width: 333px;
       z-index: 20;
       background-color: var(--card);
-      box-shadow: 2px 0 0 0 #2563eb;
+      box-shadow: 2px 0 0 0 #0070f3;
     }
     .mp-sticky-corner {
       z-index: 45 !important;
@@ -133,30 +119,30 @@
     .mp-sticky-corner-2 {
       z-index: 45 !important;
       background-color: var(--card);
-      box-shadow: 2px 2px 0 0 #2563eb;
+      box-shadow: 2px 2px 0 0 #0070f3;
     }
     .mp-thick-border-bottom {
-      border-bottom: 2.5px solid #0f172a !important;
+      border-bottom: 2px solid #111827 !important;
     }
     .dark .mp-thick-border-bottom {
-      border-bottom: 2.5px solid #38bdf8 !important;
+      border-bottom: 2px solid #374151 !important;
     }
     .font-mono {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
     }
     .glass-card {
       background: var(--card);
-      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     }
     .recharts-default-tooltip {
       border-radius: 12px !important;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2) !important;
+      box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.12) !important;
       backdrop-filter: blur(8px);
     }
     .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.3); border-radius: 9999px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 128, 0.5); }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.35); border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(156, 163, 175, 0.55); }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -166,14 +152,14 @@
       25% { transform: translateX(-6px); }
       75% { transform: translateX(6px); }
     }
-    .animate-fade { animation: fadeIn 0.22s ease-out forwards; }
+    .animate-fade { animation: fadeIn 0.2s ease-out forwards; }
     .animate-shake { animation: shake 0.25s ease-in-out 2; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 md:p-6 select-none">
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 select-none">
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-2xl flex items-start gap-3 animate-fade">
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-xl flex items-start gap-3 animate-fade">
     <div id="toast-icon" class="text-lg">✅</div>
     <div class="flex-1 min-w-0">
       <div id="toast-title" class="text-xs font-bold text-[var(--foreground)]">동기화 완료</div>
@@ -182,163 +168,210 @@
     <button onclick="hideToast()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
   </div>
 
-  <!-- Security Lock Screen -->
-  <div id="lock-screen" class="fixed inset-0 z-50 bg-[var(--background)] flex items-center justify-center p-4">
-    <div id="lock-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-7 max-w-md w-full shadow-xl space-y-6 animate-fade">
-      <div class="flex flex-col items-center text-center space-y-2">
-        <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-1">
-          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+  <!-- Security Lock Screen (orna Analytics Style) -->
+  <div id="lock-screen" class="fixed inset-0 z-50 bg-[var(--background)] flex flex-col">
+    <div class="w-full bg-black text-white h-[52px] px-5 flex items-center justify-between border-b border-neutral-800 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-[#FF4D2A] flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="16.4" cy="7.6" r="2.2" fill="#FF4D2A"/>
           </svg>
-        </div>
-        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-          암호화 보호 문서 (AES/SHA-256)
         </span>
-        <h1 class="text-xl font-bold text-[var(--foreground)]">프로젝트 Master Plan 보안 인증</h1>
-        <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-          이 페이지는 사내 보안 데이터 보호를 위해 암호화되어 있습니다.<br/>열람 및 동기화 권한 확인을 위해 암호를 입력해 주세요.
-        </p>
+        <span class="text-[19px] font-black tracking-tight leading-none">orna</span>
+        <span class="text-xs font-medium text-neutral-400 leading-none pt-0.5">Master Plan</span>
       </div>
+      <span class="px-2.5 py-1 rounded-lg bg-[#1A1B1E] border border-[#2C2D33] text-[11px] text-neutral-300">🔒 보안 인증 필요</span>
+    </div>
 
-      <form onsubmit="handleUnlock(event)" class="space-y-4">
-        <div class="space-y-1.5">
-          <label for="pw-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">접속 암호 (Password)</label>
-          <div class="relative">
-            <input
-              type="password"
-              id="pw-input"
-              placeholder="암호를 입력하세요"
-              autocomplete="off"
-              autofocus
-              class="w-full px-4 py-2.5 pr-10 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:outline-none focus:border-blue-500 transition-colors"
-            />
-            <button type="button" onclick="togglePwVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="암호 표시/숨기기">
-              👁️
-            </button>
+    <div class="flex-1 flex items-center justify-center p-4">
+      <div id="lock-card" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-7 max-w-md w-full shadow-sm space-y-6 animate-fade">
+        <div class="flex flex-col items-center text-center space-y-2">
+          <div class="w-12 h-12 rounded-2xl bg-[#FF4D2A]/10 border border-[#FF4D2A]/25 flex items-center justify-center text-[#FF4D2A] mb-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
           </div>
-          <p id="pw-error" class="text-xs text-rose-500 font-semibold hidden pt-1">❌ 암호가 일치하지 않습니다. 다시 확인해 주세요.</p>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#EFF6FF] text-[#1D4ED8] dark:bg-blue-500/15 dark:text-blue-300">
+            암호화 보호 문서 (AES/SHA-256)
+          </span>
+          <h1 class="text-xl font-extrabold tracking-tight text-[var(--foreground)]">프로젝트 Master Plan</h1>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            사내 보안 데이터 보호를 위해 암호화되어 있습니다.<br/>열람 및 동기화를 위해 접속 암호를 입력해 주세요.
+          </p>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-          <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="checkbox" id="remember-session" checked class="rounded" />
-            <span>현재 브라우저 탭이 열려있는 동안 잠금 해제 유지</span>
-          </label>
+        <form onsubmit="handleUnlock(event)" class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="pw-input" class="block text-xs font-semibold text-[var(--muted-foreground)]">접속 암호 (Password)</label>
+            <div class="relative">
+              <input
+                type="password"
+                id="pw-input"
+                placeholder="암호를 입력하세요"
+                autocomplete="off"
+                autofocus
+                class="w-full px-4 py-2.5 pr-10 rounded-xl bg-[var(--background)] border border-[var(--border)] text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)] focus:outline-none focus:border-[#0070F3] transition-colors"
+              />
+              <button type="button" onclick="togglePwVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]" title="암호 표시/숨기기">
+                👁️
+              </button>
+            </div>
+            <p id="pw-error" class="text-xs text-rose-600 font-semibold hidden pt-1">❌ 암호가 일치하지 않습니다. 다시 확인해 주세요.</p>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+            <label class="inline-flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="remember-session" checked class="rounded accent-[#0070F3]" />
+              <span>현재 브라우저 탭이 열려있는 동안 잠금 해제 유지</span>
+            </label>
+          </div>
+
+          <button
+            type="submit"
+            id="unlock-btn"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#0070F3] hover:bg-[#0060D1] text-white font-semibold text-sm shadow-xs transition-colors flex items-center justify-center gap-2"
+          >
+            <span>잠금 해제 및 대시보드 열기</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-[var(--border)] text-center text-[11px] text-[var(--muted-foreground)]">
+          🔒 암호 미입력 시 프로젝트 데이터 및 제품 이미지가 복호화되지 않습니다.
         </div>
-
-        <button
-          type="submit"
-          id="unlock-btn"
-          class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2"
-        >
-          <span>잠금 해제 및 대시보드 열기</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-      </form>
-
-      <div class="pt-3 border-t border-[var(--border)] text-center text-xs text-[var(--muted-foreground)]">
-        🔒 암호 미입력 시 프로젝트 데이터 및 제품 이미지가 복호화되지 않습니다.
       </div>
     </div>
   </div>
 
   <!-- Dashboard Content (Hidden until unlocked) -->
-  <div id="dashboard-root" class="max-w-[1920px] mx-auto space-y-3 hidden">
+  <div id="dashboard-root" class="min-h-screen flex flex-col hidden">
 
-    <!-- Top Header -->
-    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-3.5 shadow-sm flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
-      <div class="space-y-0.5">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600/15 text-blue-700 dark:text-blue-300 border border-blue-500/30">
-            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-            Google Sheet (GID: 1464075034) 실시간 연동
-          </span>
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25">
-            🔓 보안 인증됨 · 내용 변경은 구글 시트에서 작성 관리
-          </span>
-          <span id="mp-sync-status" class="text-[11px] font-mono text-[var(--muted-foreground)]">실시간 시트 연동 완료</span>
-        </div>
-        <h1 class="text-xl font-extrabold tracking-tight text-[var(--foreground)] flex items-center gap-2 flex-wrap">
-          <span>🗓️ 프로젝트 Master Plan 대시보드</span>
-          <span class="text-xs font-normal text-[var(--muted-foreground)]">1-Page Full Matrix · 자체(12주) / 외주(29주) 표준 개발 일정 및 진척 현황</span>
-        </h1>
-      </div>
-
-      <!-- Navigation & Action Controls -->
-      <div class="flex flex-wrap items-center gap-2">
-        <!-- Main Navigation Tabs -->
-        <div class="inline-flex rounded-xl bg-[var(--background)] p-1 border border-[var(--border)]">
-          <a href="masterplan.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm">
-            🗓️ Master Plan
+    <!-- 1. Top Black Navigation Bar (orna Analytics Style) -->
+    <nav class="sticky top-0 z-40 w-full bg-black text-white border-b border-neutral-800">
+      <div class="max-w-[1920px] mx-auto px-4 md:px-6 h-[52px] flex items-center justify-between gap-3">
+        <!-- Left: Brand + Sync Status Pill -->
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="masterplan.html" class="flex items-center gap-2 shrink-0">
+            <span class="w-7 h-7 rounded-lg bg-[#FF4D2A] flex items-center justify-center shadow-xs">
+              <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width="3.2"/>
+                <circle cx="16.4" cy="7.6" r="2.2" fill="#FF4D2A"/>
+              </svg>
+            </span>
+            <span class="text-[19px] font-black tracking-tight text-white leading-none">orna</span>
+            <span class="text-xs font-medium text-neutral-400 leading-none pt-0.5 hidden sm:inline">Master Plan</span>
           </a>
-          <a href="psi.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            📦 PSI 수급·재고
-          </a>
+
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1B1E] border border-[#2C2D33] text-[11px] text-neutral-200 truncate">
+            <svg class="w-3.5 h-3.5 text-neutral-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+            <span id="mp-sync-status" class="truncate">실시간 시트 연동 완료</span>
+          </div>
         </div>
 
-        <!-- View Mode Toggles -->
-        <div class="inline-flex rounded-xl bg-[var(--background)] p-1 border border-[var(--border)] text-xs">
-          <button type="button" id="mp-fit-btn" onclick="toggleMpFitMode()" class="px-2.5 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition-all" title="한 페이지에 전체 행(1~29주차)이 모두 들어오도록 컴팩트 표시">
-            📄 1페이지 한눈에 보기
+        <!-- Right: Dark Pill Action Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="syncMasterPlanFromSheet(false)" id="mp-sync-btn" class="px-3 py-1.5 rounded-lg bg-[#1A1B1E] hover:bg-[#272930] border border-[#2C2D33] text-white text-xs font-medium flex items-center gap-1.5 transition-colors" title="구글 시트(Master plan 탭)에서 최신 작성 내용을 즉시 불러옵니다">
+            <svg id="mp-sync-icon" class="w-3.5 h-3.5 text-neutral-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span>동기화</span>
           </button>
-          <button type="button" id="mp-subtask-btn" onclick="toggleMpSubtasks()" class="px-2.5 py-1 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all" title="Task 1 ~ Task 4 세부 분류 열 표시/숨김">
-            Task 1~4 열 펼치기
+
+          <button type="button" onclick="toggleThemeMode()" id="theme-toggle-btn" class="px-2.5 py-1.5 rounded-lg bg-[#1A1B1E] hover:bg-[#272930] border border-[#2C2D33] text-neutral-200 text-xs font-medium flex items-center gap-1 transition-colors">
+            🌙 다크
           </button>
-          <button type="button" id="mp-chart-btn" onclick="toggleMpChartPanel()" class="px-2.5 py-1 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all" title="상단 Recharts 요약 차트 표시/숨김">
-            📈 차트 요약
+
+          <button onclick="lockDashboard()" class="px-2.5 py-1.5 rounded-lg bg-[#1A1B1E] hover:bg-rose-950/70 border border-[#2C2D33] hover:border-rose-500/40 text-neutral-200 hover:text-rose-300 text-xs font-medium flex items-center gap-1 transition-colors">
+            🔒 잠금
           </button>
-        </div>
-
-        <!-- Sync from Google Sheet Button -->
-        <button type="button" onclick="syncMasterPlanFromSheet(false)" id="mp-sync-btn" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all" title="구글 시트(Master plan 탭)에서 최신 작성 내용을 즉시 불러옵니다">
-          <svg id="mp-sync-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          <span>시트 동기화</span>
-        </button>
-
-        <!-- Open Google Sheet (Master Plan Tab) for Editing -->
-        <a href="https://docs.google.com/spreadsheets/d/1DJHA-GBPy6PCG7ghXvOBI9YmSq93SDlp-oaOtibVPg0/edit?gid=1464075034#gid=1464075034" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl border border-blue-500/40 bg-blue-500/10 hover:bg-blue-500/20 text-blue-700 dark:text-blue-300 text-xs font-bold flex items-center gap-1.5 transition-colors" title="내용 변경은 원본 구글 시트에서 작성·관리합니다">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          <span>구글 시트에서 작성·관리 ↗</span>
-        </a>
-
-        <button type="button" onclick="toggleThemeMode()" id="theme-toggle-btn" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] text-xs font-semibold flex items-center gap-1 transition-colors">
-          🌙 다크
-        </button>
-
-        <button onclick="lockDashboard()" class="px-2.5 py-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold flex items-center gap-1 transition-colors">
-          🔒 잠금
-        </button>
-      </div>
-    </header>
-
-    <!-- Summary KPI + Filter Bar (Compact 1-Line) -->
-    <section id="mp-kpi-bar" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl px-4 py-2.5 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs"></section>
-
-    <!-- Collapsible Recharts Summary Section -->
-    <section id="mp-chart-section" class="hidden bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 shadow-sm space-y-3 animate-fade">
-      <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-blue-600/15 text-blue-700 dark:text-blue-300 text-[11px] font-bold font-mono">Recharts Overview</span>
-          <h2 class="text-xs font-extrabold text-[var(--foreground)]">프로젝트별 일정 경과율(금주 기준) &amp; 자체/외주 타임라인 분포</h2>
-        </div>
-        <button type="button" onclick="toggleMpChartPanel()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">차트 접기 ▲</button>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-8 p-3 rounded-xl bg-[var(--background)]/60 border border-[var(--border)]">
-          <div class="text-[11px] font-bold text-[var(--foreground)] mb-1">📊 프로젝트별 마스터플랜 주차 진행률 (금주 기준 계획 진도 vs 체크 완료)</div>
-          <div id="recharts-mp-progress" class="w-full h-[210px]"></div>
-        </div>
-        <div class="lg:col-span-4 p-3 rounded-xl bg-[var(--background)]/60 border border-[var(--border)]">
-          <div class="text-[11px] font-bold text-[var(--foreground)] mb-1">🧭 Task 1~4 영역별 마일스톤 비중</div>
-          <div id="recharts-mp-tasks" class="w-full h-[210px]"></div>
         </div>
       </div>
-    </section>
+    </nav>
 
-    <!-- Main 1-Page Master Plan Sheet Matrix -->
-    <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-sm overflow-hidden animate-fade">
-      <div id="mp-table-container" class="mp-freeze-viewport custom-scrollbar"></div>
-    </section>
+    <!-- 2. Sub-Navigation Category Strip (orna Analytics Style) -->
+    <div class="w-full bg-[var(--card)] border-b border-[var(--border)]">
+      <div class="max-w-[1920px] mx-auto px-4 md:px-6 py-2.5 flex flex-wrap items-stretch gap-3">
+        <!-- Category Card 1: 대시보드 / 메뉴 -->
+        <div class="border border-[var(--border)] rounded-2xl px-3.5 py-2 bg-[var(--card)] flex flex-col gap-1.5">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <span>📊</span>
+            <span>대시보드 / 메뉴</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-[#0070F3] mr-0.5">• 페이지</span>
+              <a href="masterplan.html" class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all">
+                Master Plan
+              </a>
+              <a href="psi.html" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all">
+                PSI 수급·재고
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Card 2: 운영 / 관리 -->
+        <div class="border border-[var(--border)] rounded-2xl px-3.5 py-2 bg-[var(--card)] flex flex-col gap-1.5">
+          <div class="text-[11px] font-semibold text-[var(--muted-foreground)] flex items-center gap-1.5">
+            <span>⚙️</span>
+            <span>보기 / 관리</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-[var(--muted-foreground)] mr-0.5">• 표시 옵션</span>
+              <button type="button" id="mp-fit-btn" onclick="toggleMpFitMode()" class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all" title="한 페이지에 전체 행(1~29주차)이 모두 들어오도록 컴팩트 표시">
+                1페이지 보기
+              </button>
+              <button type="button" id="mp-subtask-btn" onclick="toggleMpSubtasks()" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all" title="Task 1 ~ Task 4 세부 분류 열 표시/숨김">
+                Task 1~4 열 펼치기
+              </button>
+              <button type="button" id="mp-chart-btn" onclick="toggleMpChartPanel()" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all" title="상단 Recharts 요약 차트 표시/숨김">
+                차트 요약
+              </button>
+            </div>
+            <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-[var(--muted-foreground)] mr-0.5">• 시트</span>
+              <a href="https://docs.google.com/spreadsheets/d/1DJHA-GBPy6PCG7ghXvOBI9YmSq93SDlp-oaOtibVPg0/edit?gid=1464075034#gid=1464075034" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[#0070F3] hover:bg-[var(--card)] transition-all">
+                구글 시트 작성·관리 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Main Content Canvas -->
+    <main class="flex-1 w-full max-w-[1920px] mx-auto px-4 md:px-6 py-4 space-y-4">
+
+      <!-- Summary KPI + Filter Bar -->
+      <section id="mp-kpi-bar" class="orna-card rounded-2xl px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs"></section>
+
+      <!-- Collapsible Recharts Summary Section -->
+      <section id="mp-chart-section" class="hidden orna-card rounded-2xl p-5 space-y-3 animate-fade">
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-extrabold text-[var(--foreground)]">프로젝트별 일정 경과율 &amp; 타임라인 분포</h2>
+            <span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#0070F3] text-[10px] font-semibold">금주 기준</span>
+          </div>
+          <button type="button" onclick="toggleMpChartPanel()" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">차트 접기 ▲</button>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-8 p-3.5 rounded-2xl bg-[var(--background)]/60 border border-[var(--border)]">
+            <div class="text-xs font-bold text-[var(--foreground)] mb-1">프로젝트별 마스터플랜 주차 진행률 (금주 기준 계획 진도 vs 체크 완료)</div>
+            <div id="recharts-mp-progress" class="w-full h-[210px]"></div>
+          </div>
+          <div class="lg:col-span-4 p-3.5 rounded-2xl bg-[var(--background)]/60 border border-[var(--border)]">
+            <div class="text-xs font-bold text-[var(--foreground)] mb-1">Task 1~4 영역별 마일스톤 비중</div>
+            <div id="recharts-mp-tasks" class="w-full h-[210px]"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main 1-Page Master Plan Sheet Matrix -->
+      <section class="orna-card rounded-2xl overflow-hidden animate-fade">
+        <div id="mp-table-container" class="mp-freeze-viewport custom-scrollbar"></div>
+      </section>
+
+    </main>
 
   </div>
   <script>
@@ -588,8 +621,7 @@
 
     function toggleThemeMode() {
       const rootEl = document.documentElement;
-      const isDark = rootEl.classList.contains('dark') ||
-        (!rootEl.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const isDark = rootEl.classList.contains('dark');
       if (isDark) {
         rootEl.classList.remove('dark');
         rootEl.classList.add('light');
@@ -606,9 +638,7 @@
     function updateThemeBtnLabel() {
       const btn = document.getElementById('theme-toggle-btn');
       if (!btn) return;
-      const rootEl = document.documentElement;
-      const isDark = rootEl.classList.contains('dark') ||
-        (!rootEl.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const isDark = document.documentElement.classList.contains('dark');
       btn.innerHTML = isDark ? '☀️ 라이트' : '🌙 다크';
     }
 
@@ -844,9 +874,9 @@
       const btn = document.getElementById('mp-fit-btn');
       if (btn) {
         btn.className = mpCompactOnePage
-          ? 'px-2.5 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition-all'
-          : 'px-2.5 py-1 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all';
-        btn.textContent = mpCompactOnePage ? '📄 1페이지 한눈에 보기 (ON)' : '📄 여유 간격 보기';
+          ? 'px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all'
+          : 'px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all';
+        btn.textContent = mpCompactOnePage ? '1페이지 보기' : '여유 간격 보기';
       }
       renderMasterPlanAll();
     }
@@ -856,8 +886,8 @@
       const btn = document.getElementById('mp-subtask-btn');
       if (btn) {
         btn.className = mpShowSubtasks
-          ? 'px-2.5 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition-all'
-          : 'px-2.5 py-1 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all';
+          ? 'px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all'
+          : 'px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all';
         btn.textContent = mpShowSubtasks ? 'Task 1~4 열 접기' : 'Task 1~4 열 펼치기';
       }
       renderMasterPlanAll();
@@ -873,8 +903,8 @@
       }
       if (btn) {
         btn.className = mpShowCharts
-          ? 'px-2.5 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition-all'
-          : 'px-2.5 py-1 rounded-lg font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all';
+          ? 'px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all'
+          : 'px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all';
       }
       if (mpShowCharts) {
         const data = parseMasterPlanMatrix();
@@ -919,23 +949,23 @@
       if (kpiBar) {
         kpiBar.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <div class="flex items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold">총 프로젝트: ${projects.length}개</span>
-              <span class="px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-700 dark:text-sky-300 font-semibold">자체(12주): ${selfCount}개</span>
-              <span class="px-2 py-0.5 rounded-md bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-semibold">외주(29주): ${outCount}개</span>
-              <span class="px-2 py-0.5 rounded-md bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-semibold">표준 공정: ${stepRows.length}주차(Step)</span>
-              <span class="px-2 py-0.5 rounded-md bg-blue-800/15 text-blue-800 dark:text-blue-200 font-semibold">시트 체크/기입: ${totalCheckedCells}건</span>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-sm font-extrabold text-[var(--foreground)] mr-1">주요 현황</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#DCFCE7] text-[#15803D] dark:bg-emerald-500/20 dark:text-emerald-300 font-semibold">✓ 총 ${projects.length}개 프로젝트</span>
+              <span class="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#0070F3] dark:bg-blue-500/20 dark:text-blue-300 font-semibold">자체(12주) ${selfCount}</span>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-semibold">외주(29주) ${outCount}</span>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--muted-foreground)] font-medium">표준 ${stepRows.length}주차</span>
+              <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--foreground)] font-semibold">완료체크 ${totalCheckedCells}건</span>
             </div>
 
             <div class="h-4 w-[1px] bg-[var(--border)] hidden sm:block"></div>
 
-            <!-- 구분 필터 -->
-            <div class="flex items-center gap-1">
-              <span class="text-[var(--muted-foreground)] font-semibold mr-1">개발구분:</span>
+            <!-- 구분 필터 (rounded-full pill strip) -->
+            <div class="inline-flex items-center gap-0.5 p-0.5 rounded-full bg-[var(--secondary)] border border-[var(--border)]">
               ${['ALL', '자체', '외주'].map(t => {
                 const active = mpTypeFilter === t;
                 const label = t === 'ALL' ? `전체 (${projects.length})` : (t === '자체' ? `자체 (${selfCount})` : `외주 (${outCount})`);
-                return `<button type="button" onclick="setMpTypeFilter('${t}')" class="px-2.5 py-0.5 rounded-lg font-bold transition-all ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--background)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-[var(--border)]'}">${label}</button>`;
+                return `<button type="button" onclick="setMpTypeFilter('${t}')" class="px-2.5 py-0.5 rounded-full text-xs transition-all ${active ? 'bg-[#0070F3] text-white font-bold shadow-xs' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] font-medium'}">${label}</button>`;
               }).join('')}
             </div>
           </div>
@@ -1249,8 +1279,8 @@
               h(YAxis, { tick: { fill: 'var(--muted-foreground)', fontSize: 11 }, axisLine: false, tickLine: false }),
               h(Tooltip, { contentStyle: tooltipStyle }),
               h(Legend, { wrapperStyle: { fontSize: '11px' } }),
-              h(Bar, { dataKey: '일정 도래 주차(Step)', fill: '#1d4ed8', radius: [4, 4, 0, 0], barSize: 18 }),
-              h(Bar, { dataKey: '시트 완료체크(Step)', fill: '#0ea5e9', radius: [4, 4, 0, 0], barSize: 18 })
+              h(Bar, { dataKey: '일정 도래 주차(Step)', fill: '#0070F3', radius: [5, 5, 0, 0], barSize: 18 }),
+              h(Bar, { dataKey: '시트 완료체크(Step)', fill: '#10B981', radius: [5, 5, 0, 0], barSize: 18 })
             )
           )
         );
@@ -1264,10 +1294,10 @@
         if (tr.task4) t4Cnt++;
       });
       const taskPieData = [
-        { name: 'Task 1 (기획/사업/SAP)', value: t1Cnt, color: '#1d4ed8' },
-        { name: 'Task 2 (디자인/기구/DFM)', value: t2Cnt, color: '#2563eb' },
-        { name: 'Task 3 (패키지/상세)', value: t3Cnt, color: '#0284c7' },
-        { name: 'Task 4 (금형/신뢰성/양산)', value: t4Cnt, color: '#38bdf8' }
+        { name: 'Task 1 (기획/사업/SAP)', value: t1Cnt, color: '#0070F3' },
+        { name: 'Task 2 (디자인/기구/DFM)', value: t2Cnt, color: '#10B981' },
+        { name: 'Task 3 (패키지/상세)', value: t3Cnt, color: '#FF4D2A' },
+        { name: 'Task 4 (금형/신뢰성/양산)', value: t4Cnt, color: '#8B5CF6' }
       ];
 
       const taskRoot = getOrCreateMpReactRoot('recharts-mp-tasks');
