@@ -168,7 +168,7 @@
 
     <!-- 1. Top Black Navigation Bar (orna Analytics Style) -->
     <nav class="sticky top-0 z-40 w-full bg-black text-white border-b border-neutral-800">
-      <div class="max-w-[1680px] mx-auto px-4 md:px-6 h-[52px] flex items-center justify-between gap-3">
+      <div class="max-w-[1920px] mx-auto px-4 md:px-6 h-[52px] flex items-center justify-between gap-3">
         <!-- Left: Sync Status Pill -->
         <div class="flex items-center gap-3 min-w-0">
           <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1A1B1E] border border-[#2C2D33] text-[11px] text-neutral-200 truncate">
@@ -197,8 +197,8 @@
 
     <!-- 2. Sub-Navigation Category Strip (orna Analytics Style) -->
     <div class="w-full bg-[var(--card)] border-b border-[var(--border)]">
-      <div class="max-w-[1680px] mx-auto px-4 md:px-6 py-2.5 flex flex-wrap items-stretch gap-3">
-        <!-- Category Card 1: 대시보드 / 수급 분석 -->
+      <div class="max-w-[1920px] mx-auto px-4 md:px-6 py-2.5 flex flex-wrap items-stretch gap-3">
+        <!-- Category Card 1: 대시보드 / 메뉴 (Master Plan과 동일 구조) -->
         <div class="border border-[var(--border)] rounded-2xl px-3.5 py-2 bg-[var(--card)] flex flex-col gap-1.5">
           <div class="text-[11px] font-semibold text-[var(--muted-foreground)] flex items-center gap-1.5">
             <span>📊</span>
@@ -214,15 +214,6 @@
                 PSI 수급·재고
               </a>
             </div>
-            <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
-              <span class="text-[10px] font-bold text-[var(--muted-foreground)] mr-0.5">• 조회 범위</span>
-              <button type="button" id="psi-scope-shiphero" onclick="setPsiScope('shiphero')" class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all">
-                ShipHero 단품 5종
-              </button>
-              <button type="button" id="psi-scope-all" onclick="setPsiScope('all')" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all">
-                전체 판매 SKU
-              </button>
-            </div>
           </div>
         </div>
 
@@ -233,6 +224,15 @@
             <span>운영 / 관리</span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-[var(--muted-foreground)] mr-0.5">• 조회 범위</span>
+              <button type="button" id="psi-scope-shiphero" onclick="setPsiScope('shiphero')" class="px-3 py-0.5 rounded-full text-xs font-bold bg-[#0070F3] text-white shadow-xs transition-all">
+                ShipHero 단품 5종
+              </button>
+              <button type="button" id="psi-scope-all" onclick="setPsiScope('all')" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all">
+                전체 판매 SKU
+              </button>
+            </div>
             <div class="bg-[var(--secondary)] rounded-xl px-2.5 py-1.5 flex items-center gap-1.5">
               <span class="text-[10px] font-bold text-[var(--muted-foreground)] mr-0.5">• 물류·재고</span>
               <button type="button" onclick="syncShipHeroLive()" class="px-2.5 py-0.5 rounded-full text-xs font-medium text-[var(--secondary-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card)] transition-all">
@@ -248,7 +248,7 @@
     </div>
 
     <!-- 3. Main Content Canvas -->
-    <main class="flex-1 w-full max-w-[1680px] mx-auto px-4 md:px-6 py-5 space-y-5">
+    <main class="flex-1 w-full max-w-[1920px] mx-auto px-4 md:px-6 py-5 space-y-5">
       <section id="psi-section" class="animate-fade">
         <div id="psi-body" class="space-y-5"></div>
       </section>
